@@ -1,0 +1,90 @@
+{# templates/admin/completer-profil.html.twig #}
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}Compléter mon profil{% endblock %}
+{% block page_title %}Compléter mon profil{% endblock %}
+
+{% block contenu %}
+
+    <div class="admin-page-header">
+        <h1>Votre profil</h1>
+        <p>Veuillez renseigner vos informations avant d'accéder au tableau de bord.</p>
+    </div>
+
+    <div class="admin-form-card">
+        <div class="admin-form-body">
+
+            {{ form_start(formulaire, {'attr': {'novalidate': 'novalidate'}}) }}
+
+                <div class="admin-form-divider">Photo de profil</div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center gap-3">
+                            <img id="photoPreview"
+                                src="{{ asset('assets/avatar-placeholder.png') }}"
+                                alt="Aperçu"
+                                style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--gold);">
+                            <div class="flex-grow-1">
+                                {{ form_widget(formulaire.photoProfil) }}
+                                {{ form_errors(formulaire.photoProfil) }}
+                            </div>
+                        </div>
+                        <small class="text-muted d-block" style="padding-left: calc(72px + 1rem);">JPG ou PNG · max 2 Mo</small>
+                    </div>
+                </div>
+                {# ── FIN ROW photo ── #}
+
+                <div class="admin-form-divider">Identité</div>
+                <div class="row g-3">
+                    <div class="col-md-4">{{ form_row(formulaire.civilite) }}</div>
+                    <div class="col-md-4">{{ form_row(formulaire.prenom) }}</div>
+                    <div class="col-md-4">{{ form_row(formulaire.nom) }}</div>
+                </div>
+
+                <div class="admin-form-divider">Coordonnées</div>
+                <div class="row g-3">
+                    <div class="col-md-6">{{ form_row(formulaire.telephone) }}</div>
+                    <div class="col-md-6">{{ form_row(formulaire.dateNaissance) }}</div>
+                    <div class="col-md-6">{{ form_row(formulaire.ville) }}</div>
+                </div>
+
+                <div class="admin-form-divider">Parcours</div>
+                <div class="row g-3">
+                    <div class="col-md-6">{{ form_row(formulaire.niveauEtudes) }}</div>
+                    <div class="col-md-6">{{ form_row(formulaire.profession) }}</div>
+                    <div class="col-md-12">{{ form_row(formulaire.entreprise) }}</div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn-primary-custom btn-primary-custom--gold">
+                        <i class="bi bi-check-circle"></i> Enregistrer mon profil
+                    </button>
+                    <a href="{{ path('admin_profil') }}" class="btn-cancel-custom ms-2">
+                        <i class="bi bi-arrow-left me-1"></i> Annuler
+                    </a>
+                </div>
+
+            {{ form_end(formulaire) }}
+
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        const photoInput = document.getElementById('{{ formulaire.photoProfil.vars.id }}');
+        const photoPreview = document.getElementById('photoPreview');
+        if (photoInput && photoPreview) {
+            photoInput.addEventListener('change', function () {
+                const file = this.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = e => photoPreview.src = e.target.result;
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,113 @@
+{# templates/admin/base-admin.html.twig #}
+{% extends '_application-base/base-minimal.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="admin-wrapper">
+
+        {# ── SIDEBAR ─────────────────────────────── #}
+        <aside class="admin-sidebar">
+
+            {# Logo #}
+            <a href="{{ path('app_home') }}" class="admin-sidebar-brand">
+                <img src="{{ asset('assets/logo.jpg') }}" alt="Logo" style="height:38px; width:auto; object-fit:contain;">
+                <div>
+                    <div class="brand-text">BIG <span>SHOT</span></div>
+                    <span class="brand-sub">Learning Center</span>
+                </div>
+            </a>
+
+            <span class="admin-badge">Administration</span>
+
+            {# Navigation #}
+            <nav class="admin-nav">
+
+                <div class="admin-nav-section">Principal</div>
+
+                <a href="{{ path('admin_tableau_de_bord') }}"
+                    class="admin-nav-link {{ app.request.attributes.get('_route') == 'admin_tableau_de_bord' ? 'active' : '' }}">
+                    <i class="bi bi-speedometer2"></i> Tableau de bord
+                </a>
+
+                <div class="admin-nav-section">Compte</div>
+
+                <a href="{{ path('admin_profil') }}"
+                    class="admin-nav-link {{ app.request.attributes.get('_route') == 'admin_profil' ? 'active' : '' }}">
+                    <i class="bi bi-person-circle"></i> Mon profil
+                </a>
+
+                <div class="admin-nav-section">Gestion</div>
+
+                <a href="{{ path('admin_tableau_de_bord') }}#section-utilisateurs" class="admin-nav-link">
+                    <i class="bi bi-people"></i> Utilisateurs
+                </a>
+
+                <a href="{{ path('admin_tableau_de_bord') }}#section-formations" class="admin-nav-link">
+                    <i class="bi bi-mortarboard"></i> Formations
+                </a>
+
+                <a href="{{ path('admin_tableau_de_bord') }}#section-inscriptions" class="admin-nav-link">
+                    <i class="bi bi-check-circle"></i> Inscriptions
+                </a>
+
+                <a href="{{ path('admin_tableau_de_bord') }}#section-messages" class="admin-nav-link">
+                    <i class="bi bi-envelope"></i> Messages
+                </a>
+
+            </nav>
+
+            {# Déconnexion #}
+            <div class="admin-sidebar-footer">
+                <a href="{{ path('app_deconnexion') }}" class="admin-logout-btn">
+                    <i class="bi bi-box-arrow-left"></i> Déconnexion
+                </a>
+            </div>
+
+        </aside>
+
+        {# ── CONTENU PRINCIPAL ───────────────────── #}
+        <div class="admin-main">
+
+            {# Barre du haut #}
+            <header class="admin-topbar">
+                <span class="admin-topbar-title">{% block page_title %}Dashboard{% endblock %}</span>
+
+                <div class="admin-topbar-user">
+                    {# Initiales de l'admin #}
+                    <div class="admin-avatar" {% if not app.user.profil.photoProfil %}style="overflow:hidden"{% endif %}>
+                        {% if app.user.profil.photoProfil %}
+                            <img src="{{ asset('uploads/photos/' ~ app.user.profil.photoProfil) }}"
+                                alt="Photo de profil"
+                                style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                            {% else %}
+                                {{ app.user.profil.prenom|first|upper }}{{ app.user.profil.nom|first|upper }}
+                            {% endif %}
+                    </div>
+                    <span class="admin-topbar-name">
+                        {{ app.user.profil.prenom }} {{ app.user.profil.nom }}
+                    </span>
+                    <i class="bi bi-shield-lock-fill" style="color:var(--gold)"></i>
+                </div>
+            </header>
+
+            {# Zone de contenu #}
+            <div class="admin-content">
+                {# Flash messages #}
+                {% for type, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ type }}">
+                            <i class="bi bi-info-circle me-2"></i>{{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% block contenu %}
+                {% endblock %}
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

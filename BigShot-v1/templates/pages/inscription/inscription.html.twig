@@ -1,0 +1,366 @@
+{# =============================================================
+templates/inscription/inscription.html.twig
+============================================================= #}
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Inscription — Big Shot Learning Center
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/pages/inscription.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Rejoignez-nous</div>
+                <h1 class="page-hero-title">Créer un <span style="color:var(--gold)">compte</span></h1>
+                <p class="page-hero-desc">Accédez à toutes nos formations et suivez votre progression depuis votre espace personnel.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="inscription-section">
+
+        <div class="container">
+
+            <div class="inscription-card reveal">
+
+                <div class="row g-0">
+
+                    {# ── PANNEAU GAUCHE ── #}
+                    <div class="col-lg-4 inscription-side">
+                        <div class="inscription-side-logo">Big <span>Shot</span></div>
+                        <h2 class="inscription-side-title">Votre parcours<br><span>commence ici</span></h2>
+                        <p class="inscription-side-desc">
+                            Créez votre compte en quelques minutes et accédez à plus de 50 formations certifiantes.
+                        </p>
+                        <ul class="inscription-perks">
+                            <li><i class="bi bi-patch-check-fill"></i> Formations certifiées ATFP & CNFCPP</li>
+                            <li><i class="bi bi-calendar2-check"></i> Planning flexible, présentiel & distanciel</li>
+                            <li><i class="bi bi-person-badge"></i> Suivi personnalisé par nos formateurs</li>
+                            <li><i class="bi bi-shield-lock"></i> Données sécurisées & confidentielles</li>
+                        </ul>
+                        <div class="inscription-login-link">
+                            Déjà inscrit ? <a href="{{ path('app_connexion') }}">Connectez-vous</a>
+                        </div>
+                    </div>
+                    {# ── FIN PANNEAU GAUCHE ── #}
+
+                    {# ── PANNEAU DROIT ── #}
+                    <div class="col-lg-8 inscription-form-panel">
+
+                        {% if inscriptionReussie %}
+                            <div class="inscription-success">
+                                <i class="bi bi-person-check-fill"></i>
+                                <h4>Compte créé avec succès !</h4>
+                                <p>
+                                    Votre compte a été activé immédiatement.<br>
+                                    Vous pouvez dès maintenant <a href="{{ path('app_connexion') }}">vous connecter</a>.
+                                </p>
+                            </div>
+                        {% else %}
+
+                            <h3 class="inscription-form-title">Créer un compte</h3>
+                            <p class="inscription-form-subtitle">
+                                Tous les champs marqués d'un <span style="color:var(--gold-dark)">*</span> sont obligatoires.
+                            </p>
+
+                            {% for message in app.flashes('error') %}
+                                <div class="flash-error">
+                                    <i class="bi bi-exclamation-circle-fill"></i> {{ message }}
+                                </div>
+                            {% endfor %}
+
+                            {{ 
+                                form_start(inscriptionForm, 
+                                {
+                                    attr: { novalidate: 'novalidate', id: 'inscriptionForm' }
+                                }) 
+                            }}
+
+                            {# ══════════════════════════════════════════
+                                SECTION : Informations de connexion
+                            ══════════════════════════════════════════ #}
+                            <div class="form-section-divider">
+                                <span>Informations de connexion</span>
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-12">
+                                        <div class="form-group-custom">
+                                            {{ form_label(inscriptionForm.email, 'Adresse email', {
+                                                label_attr: { class: 'form-label-custom' }
+                                            }) }}
+                                            {{ form_widget(inscriptionForm.email, {
+                                                attr: { class: 'form-input-custom' ~ (form_errors(inscriptionForm.email) is not empty ? ' is-invalid' : '') }
+                                            }) }}
+                                            {{ form_errors(inscriptionForm.email) }}
+                                        </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                        <div class="form-group-custom">
+                                            {{ form_label(inscriptionForm.plainPassword.first, 'Mot de passe', {
+                                                label_attr: { class: 'form-label-custom' }
+                                            }) }}
+                                            {{ form_widget(inscriptionForm.plainPassword.first, {
+                                                attr: { class: 'form-input-custom' ~ (form_errors(inscriptionForm.plainPassword) is not empty ? ' is-invalid' : '') }
+                                            }) }}
+                                        </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                        <div class="form-group-custom">
+                                            {{ form_label(inscriptionForm.plainPassword.second, 'Confirmer le mot de passe', {
+                                                label_attr: { class: 'form-label-custom' }
+                                            }) }}
+                                            {{ form_widget(inscriptionForm.plainPassword.second, {
+                                                attr: { class: 'form-input-custom' ~ (form_errors(inscriptionForm.plainPassword) is not empty ? ' is-invalid' : '') }
+                                            }) }}
+                                            {{ form_errors(inscriptionForm.plainPassword) }}
+                                        </div>
+                                </div>
+
+                            </div>
+                            {# ── FIN SECTION connexion ── #}
+
+                            {# ══════════════════════════════════════════
+                                SECTION : Informations personnelles
+                            ══════════════════════════════════════════ #}
+                            <div class="form-section-divider">
+                                <span>Informations personnelles</span>
+                            </div>
+                            <div class="row g-3">
+
+                                {# ── Photo de profil ── #}
+                                <div class="col-12">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.photoProfil, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img id="photoPreview"
+                                                src="{{ asset('assets/avatar-placeholder.png') }}"
+                                                alt="Aperçu"
+                                                style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--gold);">
+                                            <div class="flex-grow-1">
+                                                {{ form_widget(inscriptionForm.profil.photoProfil) }}
+                                                {{ form_errors(inscriptionForm.profil.photoProfil) }}
+                                            </div>
+                                        </div>
+                                        <small class="text-muted d-block" style="padding-left: calc(72px + 1rem);">
+                                            JPG ou PNG · max 2 Mo
+                                        </small>
+                                    </div>
+                                </div>
+
+                                {# ── Civilité ── #}
+                                <div class="col-md-4">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.civilite, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        {{ form_widget(inscriptionForm.profil.civilite, {
+                                            attr: { class: 'form-input-custom' }
+                                        }) }}
+                                        {{ form_errors(inscriptionForm.profil.civilite) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                </div>
+
+                                {# ── Nom ── #}
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.nom, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        {{ form_widget(inscriptionForm.profil.nom, {
+                                            attr: { class: 'form-input-custom' ~ (form_errors(inscriptionForm.profil.nom) is not empty ? ' is-invalid' : '') }
+                                        }) }}
+                                        {{ form_errors(inscriptionForm.profil.nom) }}
+                                    </div>
+                                </div>
+
+                                {# ── Prénom ── #}
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.prenom, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        {{ form_widget(inscriptionForm.profil.prenom, {
+                                            attr: { class: 'form-input-custom' ~ (form_errors(inscriptionForm.profil.prenom) is not empty ? ' is-invalid' : '') }
+                                        }) }}
+                                        {{ form_errors(inscriptionForm.profil.prenom) }}
+                                    </div>
+                                </div>
+
+                                {# ── Date de naissance ── #}
+                                <div class="col-md-5">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.dateNaissance, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        {{ form_widget(inscriptionForm.profil.dateNaissance, {
+                                            attr: { class: 'form-input-custom' }
+                                        }) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                </div>
+
+                                {# ── Téléphone ── #}
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.telephone, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        {{ form_widget(inscriptionForm.profil.telephone, {
+                                            attr: { class: 'form-input-custom' }
+                                        }) }}
+                                    </div>
+                                </div>
+
+                                {# ── Ville ── #}
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.ville, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        {{ form_widget(inscriptionForm.profil.ville, {
+                                            attr: { class: 'form-input-custom' }
+                                        }) }}
+                                    </div>
+                                </div>
+
+                                {# ── Niveau d'études ── #}
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.niveauEtudes, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        {{ form_widget(inscriptionForm.profil.niveauEtudes, {
+                                            attr: { class: 'form-input-custom' }
+                                        }) }}
+                                        {{ form_errors(inscriptionForm.profil.niveauEtudes) }}
+                                    </div>
+                                </div>
+
+                                {# ── Profession ── #}
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.profession, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        {{ form_widget(inscriptionForm.profil.profession, {
+                                            attr: { class: 'form-input-custom' }
+                                        }) }}
+                                        {{ form_errors(inscriptionForm.profil.profession) }}
+                                    </div>
+                                </div>
+
+                                {# ── Entreprise / Organisation ── #}
+                                <div class="col-12">
+                                    <div class="form-group-custom">
+                                        {{ form_label(inscriptionForm.profil.entreprise, null, {
+                                            label_attr: { class: 'form-label-custom' }
+                                        }) }}
+                                        {{ form_widget(inscriptionForm.profil.entreprise, {
+                                            attr: { class: 'form-input-custom' }
+                                        }) }}
+                                        {{ form_errors(inscriptionForm.profil.entreprise) }}
+                                    </div>
+                                </div>
+
+                            </div>
+                            {# ── FIN SECTION informations personnelles ── #}
+
+                            {# ══════════════════════════════════════════
+                                SECTION : Conditions d'utilisation
+                            ══════════════════════════════════════════ #}
+                            <div class="form-section-divider">
+                                <span>Conditions d'utilisation</span>
+                            </div>
+                            <div class="row g-3">
+
+                                <div class="col-12">
+                                    <div class="form-check-custom {{ form_errors(inscriptionForm.conditions) is not empty ? 'border-danger' : '' }}">
+                                        {{ 
+                                            form_widget(inscriptionForm.conditions, { 
+                                                attr: { class: 'form-check-input-custom' }
+                                            }) 
+                                        }}
+                                        <label for="{{ inscriptionForm.conditions.vars.id }}" class="form-check-label-custom">
+                                            J'accepte les
+                                            <a href="{{ path('app_donnees_legales') }}#cgv" target="_blank">conditions générales d'utilisation</a>
+                                            et la
+                                            <a href="{{ path('app_donnees_legales') }}#confidentialite" target="_blank">politique de confidentialité</a>
+                                            de Big Shot Learning Center.
+                                        </label>
+                                    </div>
+                                    {{ form_errors(inscriptionForm.conditions) }}
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn-primary-custom btn-primary-custom--gold">
+                                        <i class="bi bi-person-plus-fill"></i> Créer mon compte
+                                    </button>
+                                </div>
+
+                                <div class="col-12 text-center">
+                                    <span style="font-size:13px; color:var(--gray-text);">
+                                        Déjà un compte ?
+                                        <a href="{{ path('app_connexion') }}" style="color:var(--navy); font-weight:600;">Se connecter</a>
+                                    </span>
+                                </div>
+
+                            </div>
+                            {# ── FIN SECTION conditions ── #}
+
+                            {{ form_end(inscriptionForm) }}
+
+                        {% endif %}
+
+                    </div>
+                    {# ── FIN PANNEAU DROIT ── #}
+
+                </div>
+                {# ── FIN ROW G-0 ── #}
+
+            </div>
+            {# ── FIN INSCRIPTION-CARD ── #}
+
+        </div>
+        {# ── FIN CONTAINER ── #}
+
+    </section>
+
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const photoInput   = document.querySelector('#inscriptionForm input[type="file"]');
+            const photoPreview = document.getElementById('photoPreview');
+
+            if (photoInput && photoPreview) {
+                photoInput.addEventListener('change', function () {
+                    const file = this.files[0];
+                    if (file && file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = e => photoPreview.src = e.target.result;
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="{{ asset('js/pages/inscription.js') }}"></script>
+{% endblock %}

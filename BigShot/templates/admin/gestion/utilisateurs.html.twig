@@ -1,0 +1,163 @@
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}Utilisateurs — Administration{% endblock %}
+{% block page_title %}Utilisateurs{% endblock %}
+
+{% block contenu %}
+
+<div class="admin-page-header mb-4">
+    <h1>Utilisateurs inscrits</h1>
+    <div class="d-flex gap-2 mt-2">
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon navy" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-people"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;">{{ totalUtilisateurs }}</div>
+                <div class="admin-stat-label">Total</div>
+            </div>
+        </div>
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon navy" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;">{{ totalApprenants }}</div>
+                <div class="admin-stat-label">Apprenant{{ totalApprenants != 1 ? 's' : '' }}</div>
+            </div>
+        </div>
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon red" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;">{{ totalAdmins }}</div>
+                <div class="admin-stat-label">Admin{{ totalAdmins != 1 ? 's' : '' }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <span class="admin-card-title">
+            <i class="bi bi-people-fill me-2" style="color:var(--gold);"></i>
+            Liste des utilisateurs
+        </span>
+    </div>
+    <div class="admin-card-body p-0">
+
+        <div style="overflow-x:auto;">
+            <table class="table table-hover mb-0" style="font-size:14px;">
+                <thead style="background:var(--off-white);">
+                    <tr>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">#</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Identité</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Email</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Rôle</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Vérifié</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Actif</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for utilisateur in utilisateurs %}
+                        <tr>
+                            <td style="padding:12px 16px; color:var(--gray-text);">{{ utilisateur.id }}</td>
+
+                            <td style="padding:12px 16px;">
+                                {% if utilisateur.profil %}
+                                    <div style="font-weight:600; color:var(--navy-dark);">
+                                        {{ utilisateur.profil.civilite }} {{ utilisateur.profil.prenom }} {{ utilisateur.profil.nom|upper }}
+                                    </div>
+                                {% else %}
+                                    <span style="color:var(--gray-text); font-size:12px; font-style:italic;">Profil non complété</span>
+                                {% endif %}
+                            </td>
+
+                            <td style="padding:12px 16px;">
+                                <div style="font-weight:600; color:var(--navy-dark);">{{ utilisateur.email }}</div>
+                            </td>
+                            <td style="padding:12px 16px;">
+                                {% for role in utilisateur.roles %}
+                                    {% if role == 'ROLE_ADMIN' %}
+                                        <span class="badge" style="background:rgba(220,38,38,0.1); color:#dc2626; font-size:11px;">
+                                            <i class="bi bi-shield-lock-fill me-1"></i>Admin
+                                        </span>
+                                    {% elseif role == 'ROLE_RESPONSABLE_FORMATION' %}
+                                        <span class="badge" style="background:rgba(245,185,42,0.12); color:var(--gold-dark); font-size:11px;">
+                                            <i class="bi bi-person-badge-fill me-1"></i>Responsable
+                                        </span>
+                                    {% elseif role == 'ROLE_APPRENANT' %}
+                                        <span class="badge" style="background:rgba(30,58,123,0.1); color:var(--navy); font-size:11px;">
+                                            <i class="bi bi-mortarboard-fill me-1"></i>Apprenant
+                                        </span>
+                                    {% endif %}
+                                {% endfor %}
+                            </td>
+                            <td style="padding:12px 16px;">
+                                {% if utilisateur.isVerified %}
+                                    <span style="color:#16a34a; font-size:13px;"><i class="bi bi-check-circle-fill"></i></span>
+                                {% else %}
+                                    <span style="color:#dc2626; font-size:13px;"><i class="bi bi-x-circle-fill"></i></span>
+                                {% endif %}
+                            </td>
+
+                            <td style="padding:12px 16px;">
+                                {% if utilisateur.isActive %}
+                                    <span style="color:#16a34a; font-size:13px;"><i class="bi bi-person-check-fill"></i></span>
+                                {% else %}
+                                    <span style="color:#f59e0b; font-size:13px;"><i class="bi bi-person-dash-fill"></i></span>
+                                {% endif %}
+                            </td>
+
+                            <td style="padding:12px 16px;">
+                                <div class="d-flex gap-2">
+                                    <a href="{{ path('admin_details_utilisateur', {id: utilisateur.id}) }}"
+                                       class="btn-card" style="padding:5px 12px; font-size:12px; background:var(--navy);">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    {% if not (('ROLE_ADMIN' in app.user.roles) and ('ROLE_ADMIN' in utilisateur.roles)) %}
+                                        <a href="{{ path('admin_details_utilisateur', {id: utilisateur.id}) }}"
+                                           class="btn-card" style="padding:5px 12px; font-size:12px; background:var(--gold-dark);">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="#" class="btn-card" style="padding:5px 12px; font-size:12px; background:#dc2626;">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" style="padding:40px; text-align:center; color:var(--gray-text);">
+                                <i class="bi bi-inbox" style="font-size:2rem; display:block; margin-bottom:8px; opacity:.4;"></i>
+                                Aucun utilisateur inscrit pour le moment.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div style="padding:8px 16px; border-top:1px solid rgba(0,0,0,0.07); display:flex; align-items:center; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--gray-text);">
+                <span style="font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Légende :</span>
+                <span style="display:flex; align-items:center; gap:4px;">
+                    <i class="bi bi-check-circle-fill" style="color:#16a34a; font-size:13px;"></i> Vérifié
+                </span>
+                <span style="display:flex; align-items:center; gap:4px;">
+                    <i class="bi bi-x-circle-fill" style="color:#dc2626; font-size:13px;"></i> Non vérifié
+                </span>
+                <span style="width:1px; height:14px; background:rgba(0,0,0,0.1); display:inline-block;"></span>
+                <span style="display:flex; align-items:center; gap:4px;">
+                    <i class="bi bi-person-check-fill" style="color:#16a34a; font-size:13px;"></i> Actif
+                </span>
+                <span style="display:flex; align-items:center; gap:4px;">
+                    <i class="bi bi-person-dash-fill" style="color:#f59e0b; font-size:13px;"></i> Inactif
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

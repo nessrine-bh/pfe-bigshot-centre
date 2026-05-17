@@ -1,0 +1,54 @@
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}Formations — Administration{% endblock %}
+{% block page_title %}Formations{% endblock %}
+
+{% block contenu %}
+
+<div class="admin-page-header mb-4">
+    <h1>Formations</h1>
+    <div class="d-flex gap-2 mt-2">
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon gold" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;">0</div>
+                <div class="admin-stat-label">Total</div>
+            </div>
+        </div>
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon green" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;">0</div>
+                <div class="admin-stat-label">Actives</div>
+            </div>
+        </div>
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon red" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-x-circle-fill"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;">0</div>
+                <div class="admin-stat-label">Inactives</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <span class="admin-card-title">
+            <i class="bi bi-mortarboard-fill me-2" style="color:var(--gold);"></i>
+            Liste des formations
+        </span>
+    </div>
+    <div class="admin-card-body" style="text-align:center; padding:3rem; color:var(--gray-text);">
+        <i class="bi bi-hourglass" style="font-size:2.5rem; opacity:0.3; display:block; margin-bottom:12px;"></i>
+        <p>Cette section sera disponible une fois l'entité Formation créée.</p>
+    </div>
+</div>
+
+{% endblock %}

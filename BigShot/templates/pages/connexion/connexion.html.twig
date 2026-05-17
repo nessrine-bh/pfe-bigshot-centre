@@ -1,0 +1,140 @@
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Connexion — Big Shot Learning Center
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/pages/connexion.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Espace membre</div>
+                <h1 class="page-hero-title">Se <span style="color:var(--gold)">connecter</span></h1>
+                <p class="page-hero-desc">Accédez à votre espace personnel et suivez vos formations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONNEXION MAIN -->
+    <section class="connexion-section">
+        <div class="container">
+            <div class="connexion-card reveal">
+                <div class="row g-0">
+
+                    {# ── PANNEAU GAUCHE (déco) ── #}
+                    <div class="col-lg-5 connexion-side">
+                        <div class="connexion-side-logo">Big <span>Shot</span></div>
+                        <h2 class="connexion-side-title">Bon retour<br><span>parmi nous !</span></h2>
+                        <p class="connexion-side-desc">
+                            Connectez-vous pour accéder à vos formations, suivre votre progression et gérer votre profil.
+                        </p>
+                        <ul class="connexion-perks">
+                            <li><i class="bi bi-collection-play-fill"></i> Accès à toutes vos formations</li>
+                            <li><i class="bi bi-graph-up"></i> Suivi de votre progression</li>
+                            <li><i class="bi bi-award-fill"></i> Téléchargement de vos certificats</li>
+                            <li><i class="bi bi-bell-fill"></i> Notifications et actualités</li>
+                        </ul>
+                        <div class="connexion-register-link">
+                            Pas encore de compte ? <a href="{{ path('app_inscription') }}">S'inscrire gratuitement</a>
+                        </div>
+                    </div>
+
+                    {# ── PANNEAU DROIT (formulaire) ── #}
+                    <div class="col-lg-7 connexion-form-panel">
+                        <h3 class="connexion-form-title">Connexion</h3>
+                        <p class="connexion-form-subtitle">Entrez vos identifiants pour accéder à votre espace.</p>
+
+                        {# Utilisateur déjà connecté #}
+                        {% if app.user %}
+                            <div class="flash-warning">
+                                <i class="bi bi-info-circle-fill"></i>
+                                Vous êtes déjà connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>.
+                                <a href="{{ path('app_deconnexion') }}">Se déconnecter</a>
+                            </div>
+                        {% endif %}
+
+                        {% if error %}
+                            <div class="flash-error">
+                                <i class="bi bi-exclamation-circle-fill"></i>
+                                Identifiants incorrects. Veuillez vérifier votre email et votre mot de passe.
+                            </div>
+                        {% endif %}
+
+                        {# Flash messages #}
+                        {% for message in app.flashes('success') %}
+                            <div class="flash-success" style="background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #16A34A;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#166534;display:flex;align-items:center;gap:8px;margin-bottom:1.2rem;">
+                                <i class="bi bi-check-circle-fill"></i> {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <form method="post" novalidate>
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                            <div class="row g-3">
+
+                                <div class="col-12">
+                                    <div class="form-group-custom">
+                                        <label for="username" class="form-label-custom">Adresse email</label>
+                                        <input type="email"
+                                            id="username"
+                                            name="_username"
+                                            value="{{ last_username }}"
+                                            class="form-input-custom"
+                                            placeholder="votre@email.tn"
+                                            autocomplete="email"
+                                            required
+                                            autofocus>
+                                    </div>
+                                </div>
+
+                               <div class="col-12">
+                                    <div class="form-group-custom">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label for="password" class="form-label-custom mb-0">Mot de passe</label>
+                                        {# ↓ SEULE MODIFICATION : href="#" → path('app_mot_de_passe_oublie') #}
+                                        <a href="{{ path('app_mot_de_passe_oublie') }}" class="connexion-forgot">Mot de passe oublié ?</a>
+                                    </div>
+                                    <input type="password" 
+                                    id="password"
+                                    name="_password"
+                                    class="form-input-custom"
+                                    placeholder="Votre mot de passe"
+                                    autocomplete="current-password"
+                                    required>
+                                    </div>
+                                    </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn-gold btn-connexion">
+                                        <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                                    </button>
+                                </div>
+
+                                <div class="col-12 text-center">
+                                    <span style="font-size:13px; color:var(--gray-text)">
+                                        Pas encore de compte ?
+                                        <a href="{{ path('app_inscription') }}" style="color:var(--navy); font-weight:600">Créer un compte</a>
+                                    </span>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/pages/connexion.js') }}"></script>
+{% endblock %}

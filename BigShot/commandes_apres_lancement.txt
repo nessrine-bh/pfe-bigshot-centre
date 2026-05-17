@@ -1,0 +1,18 @@
+# 1 - Installer le module fixture
+composer require --dev doctrine/doctrine-fixtures-bundle
+
+# 2 - Migration de la BDD
+php bin/console make:migration
+php bin/console doctrine:migrations:migrate
+
+
+# 3 - Lancer la fixture pour créer des utilisateurs et des messages
+(sans --append pour vider la BDD d'abord)
+php bin/console doctrine:fixtures:load
+
+# ou avec --append pour garder les données
+php bin/console doctrine:fixtures:load --append
+
+
+# 4 - Création d'un premier administrateur
+php bin/console app:creer-admin

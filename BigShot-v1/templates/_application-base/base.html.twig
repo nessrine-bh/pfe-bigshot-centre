@@ -1,0 +1,59 @@
+{# =============================================================
+templates/base.html.twig
+
+Layout principal du site public.
+Toutes les pages publiques héritent de ce fichier via :
+{% extends 'base.html.twig' %}
+
+Principe : ce fichier définit la "coquille" HTML commune
+(head, navbar, footer). Chaque page enfant remplit les
+blocs {% block ... %} avec son propre contenu.
+============================================================= #}
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        {# Titre de l'onglet — chaque page peut le surcharger avec {% block title %} #}
+        <title>{% block title %}Big Shot Learning Center{% endblock %}</title>
+
+        {# ── Librairies CSS ──────────────────────────────────── #}
+        <link rel="stylesheet" href="{{ asset('lib/bootstrap-5.3.0/css/bootstrap.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('lib/bootstrap-icons-1.13.1/bootstrap-icons.css') }}">
+        <link rel="stylesheet" href="{{ asset('lib/fonts/fonts.css') }}">
+
+        {# ── Styles communs à toutes les pages ──────────────── #}
+        <link rel="stylesheet" href="{{ asset('css/commun/main.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/commun/header.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/commun/footer.css') }}">
+
+        {# Icône de l'onglet navigateur (favicon) #}
+        <link rel="icon" href="{{ asset('favicon.ico') }}">
+
+        {# Bloc réservé aux styles spécifiques à chaque page #}
+        {% block stylesheets %}
+        {% endblock %}
+    </head>
+    <body>
+
+        {# ── Barre de navigation commune ────────────────────── #}
+        {% include '_application-base/partials/_navbar.html.twig' %}
+
+        {# ── Contenu principal — chaque page le remplit ─────── #}
+        {% block body %}
+        {% endblock %}
+
+        {# ── Pied de page commun ─────────────────────────────── #}
+        {% include '_application-base/partials/_footer.html.twig' %}
+
+        {# ── Librairies JS (chargées en fin de page pour la performance) #}
+        <script src="{{ asset('lib/bootstrap-5.3.0/js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset('js/commun/main.js') }}"></script>
+
+        {# Bloc réservé aux scripts spécifiques à chaque page #}
+        {% block javascripts %}
+        {% endblock %}
+
+    </body>
+</html>

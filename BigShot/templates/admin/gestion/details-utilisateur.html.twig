@@ -1,0 +1,459 @@
+{# templates/admin/details-utilisateur.html.twig #}
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}
+    {% if utilisateur.profil and utilisateur.profil.prenom %}
+        Détails — {{ utilisateur.profil.prenom }} {{ utilisateur.profil.nom }}
+    {% else %}
+        Détails — {{ utilisateur.email }}
+    {% endif %}
+{% endblock %}
+
+{% block page_title %}Détails de l'utilisateur{% endblock %}
+
+{% block contenu %}
+
+{# ── Bandeau notification ── #}
+<div id="notif-bandeau" style="
+    display:none;
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:9999;
+    padding:14px 24px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    text-align:center;
+    transition:all 0.3s;">
+</div>
+
+{# ── En-tête ── #}
+<div class="admin-page-header d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <div>
+            <h1 id="titre-page">
+                {% if utilisateur.profil and utilisateur.profil.prenom %}
+                    {{ utilisateur.profil.civilite }} {{ utilisateur.profil.prenom }} {{ utilisateur.profil.nom }}
+                {% else %}
+                    Utilisateur sans profil
+                {% endif %}
+            </h1>
+            <p class="text-muted mb-0">{{ utilisateur.email }}</p>
+        </div>
+    </div>
+</div>
+
+{# ── Bouton retour ── #}
+<div class="mb-3">
+    <a href="{{ path('admin_tableau_de_bord') }}" class="btn-cancel-custom">
+        <i class="bi bi-arrow-left me-1"></i> Retour à la liste des utilisateurs
+    </a>
+</div>
+
+<div class="row column-gap-3 align-items-start">
+    <div class="col-lg-7">
+        <div class="admin-form-card">
+            <div class="admin-form-body">
+
+                {# ── Photo + rôles + statuts ── #}
+                <div class="d-flex align-items-center gap-4 mb-4">
+                    <img
+                        src="{{ utilisateur.profil and utilisateur.profil.photoProfil
+                            ? asset('uploads/photos/' ~ utilisateur.profil.photoProfil)
+                            : asset('assets/avatar-placeholder.png') }}"
+                        alt="Photo de profil"
+                        style="width:90px; height:90px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); flex-shrink:0;">
+                    <div>
+                        <div class="d-flex flex-wrap gap-2 mb-2">
+                            {% for role in utilisateur.roles %}
+                                {% if role != 'ROLE_USER' %}
+                                    <span class="badge" style="background:var(--navy); font-size:12px; padding:5px 10px;">
+                                        {{ role|replace({'ROLE_': '', '_': ' '})|title }}
+                                    </span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="mb-1" style="font-size:13px;">
+                            {% if utilisateur.verified %}
+                                <span style="color:#16a34a;"><i class="bi bi-patch-check-fill me-1"></i>Compte vérifié</span>
+                            {% else %}
+                                <span style="color:#dc2626;"><i class="bi bi-x-circle-fill me-1"></i>Compte non vérifié</span>
+                            {% endif %}
+                        </p>
+                        <p class="mb-0" style="font-size:13px;" id="statut-actif">
+                            {% if utilisateur.isActive %}
+                                <span style="color:#16a34a;"><i class="bi bi-person-check-fill me-1"></i>Compte actif</span>
+                            {% else %}
+                                <span style="color:#f59e0b;"><i class="bi bi-person-dash-fill me-1"></i>Compte désactivé</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                {% if utilisateur.profil %}
+
+                    {% if peutModifier %}
+
+                        {# ── Formulaire d'édition inline ── #}
+                        <form id="form-edition" novalidate>
+
+                            {# ── Identité ── #}
+                            <div class="admin-form-divider">Identité</div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Civilité</label>
+                                    <select class="form-select champ-edition" name="civilite" data-original="{{ utilisateur.profil.civilite }}">
+                                        <option value="M."  {{ utilisateur.profil.civilite == 'M.'  ? 'selected' }}>M.</option>
+                                        <option value="Mme" {{ utilisateur.profil.civilite == 'Mme' ? 'selected' }}>Mme</option>
+                                        <option value="Melle"  {{ utilisateur.profil.civilite == 'Melle'  ? 'selected' }}>Melle</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Prénom</label>
+                                    <input type="text" class="form-control champ-edition" name="prenom"
+                                        value="{{ utilisateur.profil.prenom }}"
+                                        data-original="{{ utilisateur.profil.prenom }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Nom</label>
+                                    <input type="text" class="form-control champ-edition" name="nom"
+                                        value="{{ utilisateur.profil.nom }}"
+                                        data-original="{{ utilisateur.profil.nom }}">
+                                </div>
+                            </div>
+
+                            {# ── Coordonnées ── #}
+                            <div class="admin-form-divider">Coordonnées</div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Téléphone</label>
+                                    <input type="text" class="form-control champ-edition" name="telephone"
+                                        value="{{ utilisateur.profil.telephone ?? '' }}"
+                                        data-original="{{ utilisateur.profil.telephone ?? '' }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Date de naissance</label>
+                                    <input type="date" class="form-control champ-edition" name="dateNaissance"
+                                        value="{{ utilisateur.profil.dateNaissance ? utilisateur.profil.dateNaissance|date('Y-m-d') : '' }}"
+                                        data-original="{{ utilisateur.profil.dateNaissance ? utilisateur.profil.dateNaissance|date('Y-m-d') : '' }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Ville</label>
+                                    <input type="text" class="form-control champ-edition" name="ville"
+                                        value="{{ utilisateur.profil.ville ?? '' }}"
+                                        data-original="{{ utilisateur.profil.ville ?? '' }}">
+                                </div>
+                            </div>
+
+                            {# ── Parcours ── #}
+                            <div class="admin-form-divider">Parcours professionnel</div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Niveau d'études</label>
+                                    <input type="text" class="form-control champ-edition" name="niveauEtudes"
+                                        value="{{ utilisateur.profil.niveauEtudes ?? '' }}"
+                                        data-original="{{ utilisateur.profil.niveauEtudes ?? '' }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Profession</label>
+                                    <input type="text" class="form-control champ-edition" name="profession"
+                                        value="{{ utilisateur.profil.profession ?? '' }}"
+                                        data-original="{{ utilisateur.profil.profession ?? '' }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Entreprise</label>
+                                    <input type="text" class="form-control champ-edition" name="entreprise"
+                                        value="{{ utilisateur.profil.entreprise ?? '' }}"
+                                        data-original="{{ utilisateur.profil.entreprise ?? '' }}">
+                                </div>
+                            </div>
+
+                            {# ── Actions formulaire ── #}
+                            <div class="d-flex align-items-center gap-3 pt-3" style="border-top:1px solid rgba(0,0,0,.08);">
+                                <button type="submit" id="btn-enregistrer"
+                                        class="btn-primary-custom btn-primary-custom--gold"
+                                        disabled
+                                        style="opacity:.45; cursor:not-allowed; transition:opacity .2s, cursor .2s;">
+                                    <i class="bi bi-floppy me-1"></i> Enregistrer les modifications
+                                </button>
+                                <button type="button" id="btn-annuler"
+                                        class="btn-cancel-custom"
+                                        style="display:none;">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Annuler les modifications
+                                </button>
+                                <span id="msg-retour" style="font-size:13px; display:none;"></span>
+                            </div>
+
+                        </form>
+
+                    {% else %}
+
+                        {# ── Message lecture seule ── #}
+                        {% if estLeMemeAdmin %}
+                            <div class="alert mb-4" style="background:#eff6ff; color:#1d4ed8; border:none; border-radius:10px;">
+                                <i class="bi bi-person-fill me-2"></i>
+                                Pour modifier votre profil, rendez-vous sur <a href="{{ path('admin_profil') }}" style="color:#1d4ed8; font-weight:600;">Mon Profil</a> puis cliquez sur <strong>Modifier</strong>.
+                            </div>
+                        {% else %}
+                            <div class="alert mb-4" style="background:#fef2f2; color:#991b1b; border:none; border-radius:10px;">
+                                <i class="bi bi-shield-lock-fill me-2"></i>
+                                Vous ne pouvez pas modifier les informations d'un autre administrateur.
+                            </div>
+                        {% endif %}
+
+                        <div class="admin-form-divider">Identité</div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Civilité</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.profil.civilite ?? '—' }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Prénom</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.profil.prenom ?? '—' }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Nom</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.profil.nom ?? '—' }}</p>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-divider">Coordonnées</div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Téléphone</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.profil.telephone ?? '—' }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Date de naissance</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.profil.dateNaissance ? utilisateur.profil.dateNaissance|date('d/m/Y') : '—' }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Ville</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.profil.ville ?? '—' }}</p>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-divider">Parcours professionnel</div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Niveau d'études</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.profil.niveauEtudes ?? '—' }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Profession</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.profil.profession ?? '—' }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Entreprise</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.profil.entreprise ?? '—' }}</p>
+                            </div>
+                        </div>
+                {% endif %}
+
+                {% else %}
+                <div class="alert alert-warning mt-3">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Cet utilisateur n'a pas encore complété son profil.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {# ── Actions sur le compte ── #}
+    <div class="col-lg-4">
+        <div class="admin-form-card">
+            <div class="admin-form-body">
+                <p class="text-muted mb-3" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">
+                    Actions sur le compte
+                </p>
+
+                {% if peutModifier %}
+                    <button type="button"
+                            id="btn-toggle-actif"
+                            class="{{ utilisateur.isActive ? 'btn-danger-custom' : 'btn-success-custom' }}"
+                            data-actif="{{ utilisateur.isActive ? '1' : '0' }}">
+                        {% if utilisateur.isActive %}
+                            <i class="bi bi-person-dash me-1"></i> Désactiver le compte
+                        {% else %}
+                            <i class="bi bi-person-check me-1"></i> Réactiver le compte
+                        {% endif %}
+                    </button>
+                {% else %}
+                    <div class="alert mb-0" style="background:#fef2f2; color:#991b1b; border:none; border-radius:10px;">
+                        <i class="bi bi-shield-lock-fill me-2"></i>
+                        Vous ne pouvez pas modifier le statut d'un autre administrateur.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ── Modale confirmation toggle actif ── #}
+<div class="modal fade" id="modal-toggle-actif" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius:12px; border:none; box-shadow:0 8px 32px rgba(0,0,0,.15);">
+            <div class="modal-header" style="border-bottom:1px solid rgba(0,0,0,.08);">
+                <h5 class="modal-title fw-semibold" id="modal-toggle-titre">Confirmation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modal-toggle-body" style="font-size:14px; color:#374151; line-height:1.6;">
+            </div>
+            <div class="modal-footer" style="border-top:1px solid rgba(0,0,0,.08);">
+                <button type="button" class="btn-cancel-custom" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" id="btn-confirmer-toggle" class="btn-danger-custom">
+                    Confirmer
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        // ─────────────────────────────────────────────
+        //  DIRTY CHECK — uniquement si formulaire présent
+        // ─────────────────────────────────────────────
+        const formEdition    = document.getElementById('form-edition');
+        const btnEnregistrer = document.getElementById('btn-enregistrer');
+        const btnAnnuler     = document.getElementById('btn-annuler');
+        const msgRetour      = document.getElementById('msg-retour');
+        const champs         = document.querySelectorAll('.champ-edition');
+
+        if (formEdition && btnEnregistrer && btnAnnuler) {
+
+            function estModifie() {
+                return [...champs].some(c => c.value !== c.dataset.original);
+            }
+
+            function mettreAJourUI() {
+                const modifie = estModifie();
+                btnEnregistrer.disabled      = !modifie;
+                btnEnregistrer.style.opacity = modifie ? '1'           : '.45';
+                btnEnregistrer.style.cursor  = modifie ? 'pointer'     : 'not-allowed';
+                btnAnnuler.style.display     = modifie ? 'inline-flex' : 'none';
+                if (!modifie && msgRetour) msgRetour.style.display = 'none';
+            }
+
+            champs.forEach(c => {
+                c.addEventListener('input',  mettreAJourUI);
+                c.addEventListener('change', mettreAJourUI);
+            });
+
+            btnAnnuler.addEventListener('click', () => {
+                champs.forEach(c => { c.value = c.dataset.original; });
+                mettreAJourUI();
+            });
+
+            formEdition.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const donnees = {};
+                champs.forEach(c => { donnees[c.name] = c.value; });
+
+                btnEnregistrer.disabled  = true;
+                btnEnregistrer.innerHTML = '<i class="bi bi-hourglass-split me-1"></i> Enregistrement…';
+
+                try {
+                    const reponse = await fetch('{{ path('admin_modifier_utilisateur', {id: utilisateur.id}) }}', {
+                        method:  'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body:    JSON.stringify(donnees),
+                    });
+                    const json = await reponse.json();
+
+                    if (json.success) {
+                        champs.forEach(c => { c.dataset.original = c.value; });
+                        const civ    = donnees.civilite ?? '';
+                        const prenom = donnees.prenom   ?? '';
+                        const nom    = donnees.nom      ?? '';
+                        document.getElementById('titre-page').textContent = `${civ} ${prenom} ${nom}`.trim();
+                        afficherMessage('Modifications enregistrées avec succès.', 'success');
+                    } else {
+                        afficherMessage('Une erreur est survenue, veuillez réessayer.', 'error');
+                    }
+                } catch {
+                    afficherMessage('Erreur réseau.', 'error');
+                }
+
+                btnEnregistrer.innerHTML = '<i class="bi bi-floppy me-1"></i> Enregistrer les modifications';
+                mettreAJourUI();
+            });
+        }
+
+        // ─────────────────────────────────────────────
+        //  NOTIFICATION
+        // ─────────────────────────────────────────────
+        function afficherMessage(texte, type = 'success') {
+            const bandeau = document.getElementById('notif-bandeau');
+            bandeau.style.background = type === 'success' ? '#16a34a' : '#dc2626';
+            bandeau.style.color      = '#fff';
+            bandeau.innerHTML        = '<i class="bi bi-' + (type === 'success' ? 'check-circle' : 'x-circle') + ' me-2"></i>' + texte;
+            bandeau.style.display    = 'block';
+            setTimeout(() => { bandeau.style.display = 'none'; }, 3500);
+        }
+
+        // ─────────────────────────────────────────────
+        //  TOGGLE ACTIF — modale de confirmation
+        // ─────────────────────────────────────────────
+        const btnToggle    = document.getElementById('btn-toggle-actif');
+        const modalEl      = document.getElementById('modal-toggle-actif');
+        const modal        = new bootstrap.Modal(modalEl);
+        const modalTitre   = document.getElementById('modal-toggle-titre');
+        const modalBody    = document.getElementById('modal-toggle-body');
+        const btnConfirmer = document.getElementById('btn-confirmer-toggle');
+
+        btnToggle.addEventListener('click', () => {
+            const actif = btnToggle.dataset.actif === '1';
+            if (actif) {
+                modalTitre.textContent   = 'Désactiver le compte';
+                modalBody.innerHTML      = `Êtes-vous sûr de vouloir <strong>désactiver</strong> ce compte ?<br>L'utilisateur ne pourra plus se connecter.`;
+                btnConfirmer.textContent = 'Désactiver';
+                btnConfirmer.className   = 'btn-danger-custom';
+            } else {
+                modalTitre.textContent   = 'Réactiver le compte';
+                modalBody.innerHTML      = `Êtes-vous sûr de vouloir <strong>réactiver</strong> ce compte ?<br>L'utilisateur pourra à nouveau se connecter.`;
+                btnConfirmer.textContent = 'Réactiver';
+                btnConfirmer.className   = 'btn-success-custom';
+            }
+            modal.show();
+        });
+
+        btnConfirmer.addEventListener('click', async () => {
+            modal.hide();
+            try {
+                const reponse = await fetch('{{ path('admin_modifier_utilisateur_actif', {id: utilisateur.id}) }}', {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                });
+                const json = await reponse.json();
+                if (json.success) {
+                    const actif = json.isActive;
+                    btnToggle.dataset.actif = actif ? '1' : '0';
+                    btnToggle.className     = actif ? 'btn-danger-custom' : 'btn-success-custom';
+                    btnToggle.innerHTML     = actif
+                        ? '<i class="bi bi-person-dash me-1"></i> Désactiver le compte'
+                        : '<i class="bi bi-person-check me-1"></i> Réactiver le compte';
+                    document.getElementById('statut-actif').innerHTML = actif
+                        ? '<span style="color:#16a34a;"><i class="bi bi-person-check-fill me-1"></i>Compte actif</span>'
+                        : '<span style="color:#f59e0b;"><i class="bi bi-person-dash-fill me-1"></i>Compte désactivé</span>';
+                    afficherMessage(
+                        actif ? 'Compte réactivé avec succès.' : 'Compte désactivé avec succès.',
+                        'success'
+                    );
+                }
+            } catch {
+                console.error('Erreur lors du toggle actif.');
+            }
+        });
+
+    });
+    </script>
+{% endblock %}

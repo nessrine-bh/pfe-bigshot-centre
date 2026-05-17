@@ -1,0 +1,206 @@
+{# templates/admin/tableau-de-bord.html.twig #}
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}
+    Tableau de bord — Admin
+{% endblock %}
+{% block page_title %}
+    Tableau de bord
+{% endblock %}
+
+{% block contenu %}
+
+    <div class="admin-page-header">
+        <h1>Bonjour, {{ app.user.profil.prenom }} 👋</h1>
+        <p>Bienvenue sur votre espace d'administration.</p>
+    </div>
+
+    {# Cartes statistiques — à remplir plus tard avec de vraies données #}
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon gold"><i class="bi bi-mortarboard"></i></div>
+                <div>
+                    <div class="admin-stat-num">{{ totalFormations }}</div>
+                    <div class="admin-stat-label">Formations</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="admin-stat-card" style="align-items: stretch;">
+                <div class="admin-stat-icon navy" style="align-self:center;"><i class="bi bi-people"></i></div>
+                <div style="flex:1;">
+                    <div class="admin-stat-num">{{ totalUtilisateurs }}</div>
+                    <div class="admin-stat-label">Utilisateurs</div>
+                </div>
+                <div class="d-flex flex-column justify-content-center gap-1" style="border-left: 1px solid #E8EDF5; padding-left: 12px;">
+                    <span style="font-size:11px; color:var(--navy); white-space:nowrap;">
+                        <i class="bi bi-mortarboard-fill me-1"></i>{{ totalApprenants }} apprenant{{ totalApprenants != 1 ? 's' : '' }}
+                    </span>
+                    <span style="font-size:11px; color:#dc2626; white-space:nowrap;">
+                        <i class="bi bi-shield-lock-fill me-1"></i>{{ totalAdmins }} admin{{ totalAdmins != 1 ? 's' : '' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon green"><i class="bi bi-check-circle"></i></div>
+                <div>
+                    <div class="admin-stat-num">{{ totalInscriptions }}</div>
+                    <div class="admin-stat-label">Inscriptions</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon red"><i class="bi bi-envelope"></i></div>
+                <div>
+                    <div class="admin-stat-num">{{ totalMessages }}</div>
+                    <div class="admin-stat-label">Messages</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# ── Raccourcis rapides ── #}
+    <div class="admin-card mb-4">
+        <div class="admin-card-header">
+            <span class="admin-card-title">
+                <i class="bi bi-lightning-fill me-2" style="color:var(--gold);"></i>
+                Accès rapide
+            </span>
+        </div>
+        <div class="admin-card-body">
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <a href="{{ path('admin_utilisateurs') }}"
+                    class="d-flex align-items-center gap-3 p-3 text-decoration-none"
+                    style="background:rgba(30,58,123,0.05); border-radius:12px; border:1px solid rgba(30,58,123,0.1); transition:all 0.2s;"
+                            onmouseover="this.style.background='rgba(30,58,123,0.1)'"
+                            onmouseout="this.style.background='rgba(30,58,123,0.05)'">
+                        <div style="width:44px; height:44px; border-radius:10px; background:rgba(30,58,123,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="bi bi-people-fill" style="font-size:20px; color:var(--navy);"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:700; color:var(--navy-dark); font-size:14px;">Gérer les utilisateurs</div>
+                            <div style="font-size:12px; color:var(--gray-text);">{{ totalUtilisateurs }} utilisateur{{ totalUtilisateurs != 1 ? 's' : '' }}</div>
+                        </div>
+                        <i class="bi bi-arrow-right ms-auto" style="color:var(--gray-text);"></i>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{{ path('admin_messages') }}"
+                    class="d-flex align-items-center gap-3 p-3 text-decoration-none"
+                    style="background:rgba(245,185,42,0.05); border-radius:12px; border:1px solid rgba(245,185,42,0.2); transition:all 0.2s;"
+                    onmouseover="this.style.background='rgba(245,185,42,0.12)'"
+                    onmouseout="this.style.background='rgba(245,185,42,0.05)'">
+                        <div style="width:44px; height:44px; border-radius:10px; background:rgba(245,185,42,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="bi bi-envelope-fill" style="font-size:20px; color:var(--gold-dark);"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:700; color:var(--navy-dark); font-size:14px;">Voir les messages</div>
+                            <div style="font-size:12px; color:var(--gray-text);">{{ totalMessages }} message{{ totalMessages != 1 ? 's' : '' }}</div>
+                        </div>
+                        <i class="bi bi-arrow-right ms-auto" style="color:var(--gray-text);"></i>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{{ path('admin_formations') }}"
+                    class="d-flex align-items-center gap-3 p-3 text-decoration-none"
+                    style="background:rgba(34,197,94,0.05); border-radius:12px; border:1px solid rgba(34,197,94,0.2); transition:all 0.2s;"
+                    onmouseover="this.style.background='rgba(34,197,94,0.1)'"
+                    onmouseout="this.style.background='rgba(34,197,94,0.05)'">
+                        <div style="width:44px; height:44px; border-radius:10px; background:rgba(34,197,94,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="bi bi-mortarboard-fill" style="font-size:20px; color:#16a34a;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:700; color:var(--navy-dark); font-size:14px;">Gérer les formations</div>
+                            <div style="font-size:12px; color:var(--gray-text);">{{ totalFormations }} formation{{ totalFormations != 1 ? 's' : '' }}</div>
+                        </div>
+                        <i class="bi bi-arrow-right ms-auto" style="color:var(--gray-text);"></i>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{{ path('admin_inscriptions') }}"
+                    class="d-flex align-items-center gap-3 p-3 text-decoration-none"
+                    style="background:rgba(14,165,233,0.05); border-radius:12px; border:1px solid rgba(14,165,233,0.2); transition:all 0.2s;"
+                    onmouseover="this.style.background='rgba(14,165,233,0.1)'"
+                    onmouseout="this.style.background='rgba(14,165,233,0.05)'">
+                        <div style="width:44px; height:44px; border-radius:10px; background:rgba(14,165,233,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="bi bi-clipboard-check-fill" style="font-size:20px; color:#0284c7;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:700; color:var(--navy-dark); font-size:14px;">Gérer les inscriptions</div>
+                            <div style="font-size:12px; color:var(--gray-text);">{{ totalInscriptions }} inscription{{ totalInscriptions != 1 ? 's' : '' }}</div>
+                        </div>
+                        <i class="bi bi-arrow-right ms-auto" style="color:var(--gray-text);"></i>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{{ path('admin_certificats') }}"
+                    class="d-flex align-items-center gap-3 p-3 text-decoration-none"
+                    style="background:rgba(139,92,246,0.05); border-radius:12px; border:1px solid rgba(139,92,246,0.2); transition:all 0.2s;"
+                    onmouseover="this.style.background='rgba(139,92,246,0.1)'"
+                    onmouseout="this.style.background='rgba(139,92,246,0.05)'">
+                        <div style="width:44px; height:44px; border-radius:10px; background:rgba(139,92,246,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="bi bi-patch-check-fill" style="font-size:20px; color:#7c3aed;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:700; color:var(--navy-dark); font-size:14px;">Gérer les certificats</div>
+                            <div style="font-size:12px; color:var(--gray-text);">{{ totalCertificats }} certificat{{ totalCertificats != 1 ? 's' : '' }}</div>
+                        </div>
+                        <i class="bi bi-arrow-right ms-auto" style="color:var(--gray-text);"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        const tabMap = {
+            '#utilisateurs' : 'section-utilisateurs',
+            '#formations'   : 'section-formations',
+            '#inscriptions' : 'section-inscriptions',
+            '#messages'     : 'section-messages',
+        };
+
+        function activerTab(tabPaneId) {
+            document.querySelectorAll('.admin-tab-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-tab-pane').forEach(el => el.classList.remove('active'));
+
+            const pane = document.getElementById(tabPaneId);
+            const item = document.querySelector(`[data-tab="${tabPaneId}"]`);
+            if (pane) pane.classList.add('active');
+            if (item) item.classList.add('active');
+        }
+
+        function activerTabDepuisHash() {
+            const hash = window.location.hash;
+            const tabPaneId = tabMap[hash] || 'section-utilisateurs';
+            activerTab(tabPaneId);
+        }
+
+        document.querySelectorAll('.admin-tab-item').forEach(item => {
+            item.addEventListener('click', function () {
+                const tabPaneId = this.dataset.tab;
+                history.pushState(null, null, '#' + tabPaneId.replace('section-', ''));
+                activerTab(tabPaneId);
+            });
+        });
+
+        activerTabDepuisHash();
+        window.addEventListener('hashchange', activerTabDepuisHash);
+    </script>
+{% endblock %}

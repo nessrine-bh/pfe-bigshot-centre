@@ -1,0 +1,831 @@
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Accueil · Big Shot Learning Center
+{% endblock %}
+
+{% block body %}
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-ring r1"></div>
+        <div class="hero-ring r2"></div>
+        <div class="hero-ring r3"></div>
+        <div class="star-float s1"></div>
+        <div class="star-float s2"></div>
+        <div class="star-float s3"></div>
+        <div class="star-float s4"></div>
+
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <div class="dot"></div>
+                            Centre agréé · Excellence & Performance
+                        </div>
+                        <h1>
+                            Formez-vous.<br>
+                            <span class="accent">Évoluez.</span><br>
+                            <span class="line-stroke">Brillez.</span>
+                        </h1>
+                        <p class="hero-desc">
+                            Big Shot Training Center vous accompagne dans votre montée en compétences
+                            avec des formations professionnelles adaptées à vos ambitions.
+                            Certifiées, pratiques et orientées résultats.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="{{ path('app_formations') }}" class="btn-gold">
+                                <i class="bi bi-rocket-takeoff"></i> Voir les formations
+                            </a>
+                            <a href="{{ path('app_a_propos') }}" class="btn-ghost">
+                                <i class="bi bi-play-circle"></i> Découvrir le centre
+                            </a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-num">1200<span>+</span></div>
+                                <div class="stat-label">Apprenants formés</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-num">48<span>+</span></div>
+                                <div class="stat-label">Formations</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-num">96<span>%</span></div>
+                                <div class="stat-label">Taux de satisfaction</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="hero-card-float">
+                            <div class="star-big"></div>
+                            <img src="{{ asset('assets/image-index.jpg') }}" alt="Professionnels en formation Big Shot Learning Center" class="hero-img" loading="eager">
+                            <div class="badge-float bf1">
+                                <div class="bf-icon"><i class="bi bi-award"></i></div>
+                                <div class="bf-text">
+                                    <div class="bf-label">Certification</div>
+                                    <div class="bf-val">par l'Etat · CNFCPP</div>
+                                </div>
+                            </div>
+                            <div class="badge-float bf2">
+                                <div class="bf-icon"><i class="bi bi-people-fill"></i></div>
+                                <div class="bf-text">
+                                    <div class="bf-label">Promo en cours</div>
+                                    <div class="bf-val">24 apprenants</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section py-5">
+        <div class="container">
+            <div class="search-bar-wrap reveal">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="section-eyebrow" style="margin:0">Trouver ma formation</span>
+                </div>
+                <div class="search-bar-inner">
+                    <input type="text" class="form-control" placeholder="Rechercher une formation, une compétence…">
+                    <select class="form-select">
+                        <option value="">Toutes les catégories</option>
+                        <option>Management</option>
+                        <option>Informatique</option>
+                        <option>Marketing digital</option>
+                        <option>Langues</option>
+                        <option>Soft Skills</option>
+                        <option>Finance & Comptabilité</option>
+                        <option>Ressources Humaines</option>
+                    </select>
+                    <select class="form-select">
+                        <option value="">Modalité</option>
+                        <option>Présentiel</option>
+                        <option>Distanciel</option>
+                        <option>Hybride</option>
+                    </select>
+                    <button class="btn-search">
+                        <i class="bi bi-search"></i> Rechercher
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMATIONS -->
+    <section class="formations-section">
+        <div class="container">
+            <div class="row align-items-end mb-5 reveal">
+                <div class="col">
+                    <div class="section-eyebrow">Nos programmes</div>
+                    <h2 class="section-title">Formations <span>phares</span></h2>
+                </div>
+                <div class="col-auto">
+                    <a href="#" class="btn-ghost" style="color:var(--navy);border-color:var(--navy)">
+                        Tout voir <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="formation-card card-gold">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Management</span>
+                            <div class="card-title">Leadership & Management d'équipe</div>
+                            <p class="card-desc">Développez vos compétences de leader, motivez vos équipes et pilotez la performance avec impact.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 35h</span>
+                                <span><i class="bi bi-calendar3"></i> 5 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Hybride</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>1 490</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="formation-card card-blue">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Digital</span>
+                            <div class="card-title">Marketing Digital & Stratégie Web</div>
+                            <p class="card-desc">SEO, réseaux sociaux, campagnes ads — maîtrisez tous les leviers du marketing digital moderne.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 42h</span>
+                                <span><i class="bi bi-calendar3"></i> 6 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Présentiel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>1 750</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="formation-card card-light">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Bureautique</span>
+                            <div class="card-title">Excel Avancé & Power BI</div>
+                            <p class="card-desc">Automatisez, analysez et visualisez vos données avec les outils les plus demandés en entreprise.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 21h</span>
+                                <span><i class="bi bi-calendar3"></i> 3 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Distanciel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>890</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-strip">
+        <div class="container position-relative">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5 reveal">
+                    <div class="section-eyebrow">Notre ADN</div>
+                    <h2 class="section-title mb-4">Pourquoi choisir <span>Big Shot</span> ?</h2>
+                    <p class="about-text mb-4">
+                        Depuis notre création, Big Shot Training Center place l'excellence au cœur de chaque formation.
+                        Nos formateurs experts vous accompagnent avec des méthodes pédagogiques innovantes,
+                        ancrées dans la réalité du marché tunisien et des entreprises locales.
+                    </p>
+                    <div class="feature-pill">
+                        <div class="pill-icon"><i class="bi bi-patch-check"></i></div>
+                        <div class="pill-content">
+                            <h5>Certifications reconnues</h5>
+                            <p>Formations agréées par l'Etat et le CNFCPP, éligibles aux financements FONAPRAM et FORCO.</p>
+                        </div>
+                    </div>
+                    <div class="feature-pill">
+                        <div class="pill-icon"><i class="bi bi-people"></i></div>
+                        <div class="pill-content">
+                            <h5>Groupes à taille humaine</h5>
+                            <p>Maximum 12 participants par session pour un accompagnement personnalisé.</p>
+                        </div>
+                    </div>
+                    <div class="feature-pill">
+                        <div class="pill-icon"><i class="bi bi-lightning-charge"></i></div>
+                        <div class="pill-content">
+                            <h5>Pédagogie active</h5>
+                            <p>Cas pratiques, mises en situation, projets réels — apprenez en faisant.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 reveal">
+                    <div class="row g-4 text-center">
+                        <div class="col-6">
+                            <div style="padding:2rem;border:1px solid rgba(245,185,42,0.2);border-radius:16px;">
+                                <div class="big-percent">96<span style="font-size:3rem;color:rgba(245,185,42,0.6)">%</span></div>
+                                <div class="big-percent-label">taux de satisfaction</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div style="padding:2rem;border:1px solid rgba(255,255,255,0.08);border-radius:16px;">
+                                <div class="big-percent" style="color:white">3<span style="font-size:3rem;color:rgba(255,255,255,0.3)">+</span></div>
+                                <div class="big-percent-label">ans d'expérience</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div style="padding:2rem;border:1px solid rgba(255,255,255,0.08);border-radius:16px;">
+                                <div class="big-percent" style="color:white">48<span style="font-size:3rem;color:rgba(255,255,255,0.3)">+</span></div>
+                                <div class="big-percent-label">modules disponibles</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div style="padding:2rem;border:1px solid rgba(245,185,42,0.2);border-radius:16px;">
+                                <div class="big-percent">1.2<span style="font-size:3rem;color:rgba(245,185,42,0.6)">k</span></div>
+                                <div class="big-percent-label">apprenants formés</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <div class="section-eyebrow justify-content-center">Ils nous font confiance</div>
+                <h2 class="section-title">Ce que disent <span>nos apprenants</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 reveal">
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Une formation vraiment transformatrice. Les formateurs de Big Shot sont au top, très opérationnels et à l'écoute. J'ai directement pu appliquer les acquis dans mon poste."</p>
+                        <div class="testi-footer">
+                            <div class="testi-avatar">SB</div>
+                            <div>
+                                <div class="testi-name">Sarra B.</div>
+                                <div class="testi-role">Responsable RH · Tunis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Le programme Excel Avancé m'a fait gagner des heures chaque semaine. L'approche par cas concrets est redoutablement efficace. Je recommande vivement."</p>
+                        <div class="testi-footer">
+                            <div class="testi-avatar">MA</div>
+                            <div>
+                                <div class="testi-name">Mohamed A.</div>
+                                <div class="testi-role">Contrôleur de gestion · Sfax</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="testi-card">
+                        <div class="stars">★★★★☆</div>
+                        <p class="testi-text">"Excellent accompagnement du début à la fin. La plateforme en ligne est intuitive et le suivi post-formation est un vrai plus. Big Shot fait la différence."</p>
+                        <div class="testi-footer">
+                            <div class="testi-avatar">LT</div>
+                            <div>
+                                <div class="testi-name">Lina T.</div>
+                                <div class="testi-role">Chef de projet digital · Sousse</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section class="cta-band">
+        <div class="container position-relative" style="z-index:2">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7 reveal">
+                    <h2>Prêt à viser les <span style="color:var(--navy-dark);text-decoration:underline;text-underline-offset:6px">étoiles</span> ?</h2>
+                    <p class="mt-2">Rejoignez des centaines de professionnels tunisiens qui ont boosté leur carrière avec Big Shot Learning Center.</p>
+                </div>
+                <div class="col-lg-5 text-lg-end reveal">
+                    <div class="d-flex gap-3 justify-content-lg-end flex-wrap">
+                        <a href="{{ path('app_inscription') }}" class="btn-navy"><i class="bi bi-pencil-square"></i> S'inscrire gratuitement</a>
+                        <a href="{{ path('app_contact') }}" style="display:inline-flex;align-items:center;gap:8px;color:var(--navy-dark);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:1px;text-decoration:none;border-bottom:2px solid var(--navy-dark);padding-bottom:2px">
+                            <i class="bi bi-telephone"></i> Nous contacter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# ============================================================
+       CHATBOT WIDGET — Réponses prédéfinies (sans API)
+    ============================================================ #}
+
+    {# Bouton flottant #}
+    <button id="chat-toggle" title="Parler à notre assistant">
+        <i class="bi bi-chat-dots-fill" id="chat-icon-open"></i>
+        <i class="bi bi-x-lg"           id="chat-icon-close" style="display:none"></i>
+    </button>
+
+    {# Fenêtre du chatbot #}
+    <div id="chat-window">
+
+        <div id="chat-header">
+            <div class="chat-header-left">
+                <div class="chat-avatar"><i class="bi bi-stars"></i></div>
+                <div>
+                    <div class="chat-title">Assistant Big Shot</div>
+                    <div class="chat-subtitle">Disponible 24h/24</div>
+                </div>
+            </div>
+            <button id="chat-close-btn" title="Fermer"><i class="bi bi-x-lg"></i></button>
+        </div>
+
+        <div id="chat-messages">
+            {# Message de bienvenue #}
+            <div class="msg msg-bot">
+                <div class="msg-bubble">
+                    Bonjour&nbsp;! 👋 Je suis l'assistant de <strong>Big Shot Training Center</strong>.<br><br>
+                    Je peux vous renseigner sur&nbsp;:<br>
+                    🎓 Nos <strong>formations</strong><br>
+                    💰 Les <strong>prix</strong><br>
+                    📋 L'<strong>inscription</strong><br>
+                    🏅 Les <strong>certifications</strong><br>
+                    📞 Nous <strong>contactez</strong>
+                </div>
+            </div>
+        </div>
+
+        {# Suggestions rapides #}
+        <div id="chat-suggestions">
+            <button class="suggestion-btn" data-msg="Quelles formations proposez-vous ?">🎓 Formations</button>
+            <button class="suggestion-btn" data-msg="Quels sont les prix ?">💰 Prix</button>
+            <button class="suggestion-btn" data-msg="Comment s'inscrire ?">📋 Inscription</button>
+            <button class="suggestion-btn" data-msg="Comment vous contacter ?">📞 Contact</button>
+        </div>
+
+        <div id="chat-footer">
+            <input
+                type="text"
+                id="chat-input"
+                placeholder="Votre question…"
+                autocomplete="off"
+            >
+            <button id="chat-send"><i class="bi bi-send-fill"></i></button>
+        </div>
+
+    </div>
+
+    {# ---- STYLES ---- #}
+    <style>
+        /* ── Bouton flottant ── */
+        #chat-toggle {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5b92a 0%, #d49a10 100%);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(245,185,42,.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: transform .2s, box-shadow .2s;
+        }
+        #chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 32px rgba(245,185,42,.65);
+        }
+        #chat-toggle i { font-size: 22px; color: #0d1b2a; }
+
+        /* ── Fenêtre ── */
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 28px;
+            width: 360px;
+            max-height: 560px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(13,27,42,.18);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 9998;
+            animation: chatSlideUp .25s ease;
+        }
+        #chat-window.open { display: flex; }
+
+        @keyframes chatSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+
+        /* ── Header ── */
+        #chat-header {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a2f47 100%);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        .chat-header-left { display: flex; align-items: center; gap: 10px; }
+        .chat-avatar {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5b92a, #d49a10);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; color: #0d1b2a; flex-shrink: 0;
+        }
+        .chat-title    { color: #fff; font-weight: 700; font-size: 14px; line-height: 1.2; }
+        .chat-subtitle { color: rgba(255,255,255,.5); font-size: 11px; }
+        #chat-close-btn {
+            background: none; border: none;
+            color: rgba(255,255,255,.55);
+            cursor: pointer; font-size: 15px; padding: 4px;
+            transition: color .15s;
+        }
+        #chat-close-btn:hover { color: #f5b92a; }
+
+        /* ── Messages ── */
+        #chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f7f8fa;
+        }
+        #chat-messages::-webkit-scrollbar { width: 4px; }
+        #chat-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+        .msg      { display: flex; }
+        .msg-user { justify-content: flex-end; }
+        .msg-bot  { justify-content: flex-start; }
+
+        .msg-bubble {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+        .msg-user .msg-bubble {
+            background: linear-gradient(135deg, #f5b92a, #d49a10);
+            color: #0d1b2a;
+            border-bottom-right-radius: 4px;
+            font-weight: 500;
+        }
+        .msg-bot .msg-bubble {
+            background: #fff;
+            color: #1a2f47;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+        }
+
+        /* ── Typing dots ── */
+        .typing-dots { display:flex; align-items:center; gap:5px; padding:4px 2px; }
+        .typing-dots span {
+            width:7px; height:7px;
+            background:#b0b8c1; border-radius:50%;
+            animation: tdBounce 1.2s infinite ease-in-out;
+        }
+        .typing-dots span:nth-child(2) { animation-delay:.2s; }
+        .typing-dots span:nth-child(3) { animation-delay:.4s; }
+        @keyframes tdBounce {
+            0%,80%,100% { transform:translateY(0); }
+            40%          { transform:translateY(-7px); }
+        }
+
+        /* ── Suggestions rapides ── */
+        #chat-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px 14px;
+            background: #f7f8fa;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+        }
+        .suggestion-btn {
+            background: #fff;
+            border: 1.5px solid #e2e6ea;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: #1a2f47;
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+            white-space: nowrap;
+        }
+        .suggestion-btn:hover {
+            border-color: #f5b92a;
+            background: #fffbef;
+        }
+
+        /* ── Footer / input ── */
+        #chat-footer {
+            padding: 12px 14px;
+            background: #fff;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        #chat-input {
+            flex: 1;
+            border: 1.5px solid #e2e6ea;
+            border-radius: 10px;
+            padding: 9px 13px;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color .2s;
+            color: #1a2f47;
+        }
+        #chat-input:focus { border-color: #f5b92a; }
+        #chat-send {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #f5b92a, #d49a10);
+            color: #0d1b2a;
+            cursor: pointer;
+            font-size: 15px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: transform .15s;
+        }
+        #chat-send:hover { transform: scale(1.08); }
+
+        /* ── Mobile ── */
+        @media (max-width: 480px) {
+            #chat-window { width: calc(100vw - 24px); right: 12px; bottom: 90px; }
+            #chat-toggle { bottom: 18px; right: 18px; }
+        }
+    </style>
+
+    {# ---- JAVASCRIPT — 100 % sans API ---- #}
+    <script>
+    (function () {
+
+        /* ══════════════════════════════════════════════
+           BASE DE RÉPONSES PRÉDÉFINIES
+           Ajoutez / modifiez les réponses ici librement
+        ══════════════════════════════════════════════ */
+        const REPLIES = [
+            {
+                keys: ['bonjour', 'salut', 'bonsoir', 'hello', 'salam'],
+                reply: `Bonjour ! 😊 Bienvenue chez Big Shot Training Center. Comment puis-je vous aider ?`
+            },
+            {
+                keys: ['formation', 'formations', 'programme', 'cours', 'catalogue'],
+                reply: `Nous proposons <strong>48+ formations</strong> dans plusieurs domaines :<br><br>
+🔹 Management & Leadership<br>
+🔹 Marketing Digital & Web<br>
+🔹 Excel Avancé & Power BI<br>
+🔹 Langues (Français, Anglais, Arabe)<br>
+🔹 Ressources Humaines<br>
+🔹 Finance & Comptabilité<br>
+🔹 Soft Skills<br><br>
+Consultez notre page <a href="/formations" style="color:#d49a10;font-weight:600">Formations</a> pour le catalogue complet.`
+            },
+            {
+                keys: ['management', 'leadership', 'manager', 'équipe'],
+                reply: `🏆 Notre formation <strong>Leadership & Management d'équipe</strong> :<br><br>
+⏱ 35h · 5 jours<br>
+📍 Modalité hybride<br>
+💰 1 490 TND<br><br>
+Elle vous apprend à motiver vos équipes, piloter la performance et développer votre posture de leader.`
+            },
+            {
+                keys: ['marketing', 'digital', 'seo', 'réseaux sociaux', 'web'],
+                reply: `📱 Notre formation <strong>Marketing Digital & Stratégie Web</strong> :<br><br>
+⏱ 42h · 6 jours<br>
+📍 Présentiel<br>
+💰 1 750 TND<br><br>
+Couvre le SEO, les réseaux sociaux, Google Ads, l'e-mailing et la stratégie de contenu.`
+            },
+            {
+                keys: ['excel', 'power bi', 'bureautique', 'données', 'tableau'],
+                reply: `📊 Notre formation <strong>Excel Avancé & Power BI</strong> :<br><br>
+⏱ 21h · 3 jours<br>
+📍 Distanciel<br>
+💰 890 TND<br><br>
+Maîtrisez les formules avancées, les tableaux croisés dynamiques et la visualisation de données avec Power BI.`
+            },
+            {
+                keys: ['langue', 'langues', 'français', 'anglais', 'arabe'],
+                reply: `🗣 Nous proposons des formations en langues adaptées au monde professionnel :<br><br>
+🔹 Anglais des affaires<br>
+🔹 Français professionnel<br>
+🔹 Arabe des affaires<br><br>
+Contactez-nous pour les prochaines sessions disponibles.`
+            },
+            {
+                keys: ['rh', 'ressources humaines', 'recrutement', 'paie'],
+                reply: `👥 Nos formations <strong>Ressources Humaines</strong> couvrent :<br><br>
+🔹 Recrutement & intégration<br>
+🔹 Gestion de la paie<br>
+🔹 Droit du travail tunisien<br>
+🔹 GPEC & évaluation des performances`
+            },
+            {
+                keys: ['prix', 'tarif', 'tarifs', 'coût', 'combien', 'cout'],
+                reply: `💰 Nos tarifs varient selon la formation :<br><br>
+🔹 Formations courtes (3 jours) : à partir de <strong>890 TND</strong><br>
+🔹 Formations moyennes (5-6 jours) : entre <strong>1 490</strong> et <strong>1 750 TND</strong><br><br>
+Des financements sont disponibles via <strong>FONAPRAM</strong> et <strong>FORCO</strong>. Contactez-nous pour un devis personnalisé.`
+            },
+            {
+                keys: ['financement', 'fonapram', 'forco', 'finance', 'aide'],
+                reply: `💡 Nos formations sont éligibles à plusieurs dispositifs de financement :<br><br>
+🔹 <strong>FONAPRAM</strong> — pour les travailleurs indépendants<br>
+🔹 <strong>FORCO</strong> — pour les salariés du secteur privé<br><br>
+Notre équipe vous accompagne dans toutes les démarches administratives. Contactez-nous pour en savoir plus.`
+            },
+            {
+                keys: ['certification', 'certifié', 'diplôme', 'agrément', 'cnfcpp'],
+                reply: `🏅 Toutes nos formations sont <strong>certifiées et agréées</strong> :<br><br>
+✅ Agrément de l'État tunisien<br>
+✅ Certification CNFCPP<br>
+✅ Attestations reconnues par les entreprises<br><br>
+Ces certifications valorisent votre profil sur le marché du travail.`
+            },
+            {
+                keys: ['inscription', 'inscrire', "s'inscrire", 'rejoindre', 'intégrer'],
+                reply: `📋 Pour vous inscrire, c'est simple :<br><br>
+1️⃣ Consultez notre <a href="/formations" style="color:#d49a10;font-weight:600">catalogue de formations</a><br>
+2️⃣ Choisissez votre programme<br>
+3️⃣ Remplissez le <a href="/inscription" style="color:#d49a10;font-weight:600">formulaire d'inscription</a><br><br>
+Notre équipe vous contactera sous 24h pour confirmer votre place.`
+            },
+            {
+                keys: ['lieu', 'adresse', 'où', 'localisation', 'gabes', 'tunisie'],
+                reply: `📍 Big Shot Training Center est situé en <strong>Tunisie</strong>.<br><br>
+Nos formations sont disponibles en :<br>
+🔹 Présentiel (dans nos locaux)<br>
+🔹 Distanciel (depuis chez vous)<br>
+🔹 Hybride (combinaison des deux)`
+            },
+            {
+                keys: ['durée', 'duree', 'jours', 'heures', 'temps', 'longtemps'],
+                reply: `⏱ La durée dépend de la formation choisie :<br><br>
+🔹 Formations courtes : <strong>3 jours (21h)</strong><br>
+🔹 Formations moyennes : <strong>5 jours (35h)</strong><br>
+🔹 Formations longues : <strong>6 jours (42h)</strong><br><br>
+Toutes sont intensives et orientées pratique.`
+            },
+            {
+                keys: ['contact', 'contacter', 'joindre', 'appeler', 'email', 'téléphone'],
+                reply: `📞 Contactez-nous facilement :<br><br>
+🔹 Via notre <a href="/contact" style="color:#d49a10;font-weight:600">formulaire de contact</a><br>
+🔹 Par email ou téléphone (coordonnées sur la page contact)<br><br>
+Notre équipe répond dans les <strong>24h ouvrables</strong>.`
+            },
+            {
+                keys: ['horaire', 'horaires', 'planning', 'agenda', 'calendrier', 'session'],
+                reply: `📅 Nos sessions démarrent régulièrement tout au long de l'année.<br><br>
+Consultez notre <a href="/formations" style="color:#d49a10;font-weight:600">page formations</a> pour les prochaines dates disponibles,
+ou contactez-nous pour connaître le planning exact.`
+            },
+            {
+                keys: ['merci', 'parfait', 'super', 'génial', 'excellent'],
+                reply: `Avec plaisir ! 😊 N'hésitez pas si vous avez d'autres questions. Big Shot Training Center est là pour vous accompagner vers l'excellence !`
+            },
+            {
+                keys: ['au revoir', 'bye', 'bonne journée', 'à bientôt', 'ciao'],
+                reply: `Au revoir ! 👋 Bonne journée et à très bientôt chez Big Shot Training Center. 🌟`
+            }
+        ];
+
+        const FALLBACK = `Je n'ai pas bien compris votre question. 🤔<br><br>
+Vous pouvez me demander des informations sur :<br>
+🎓 Nos formations · 💰 Prix · 📋 Inscription · 🏅 Certifications · 📞 Contact<br><br>
+Ou appelez-nous directement via notre <a href="/contact" style="color:#d49a10;font-weight:600">page contact</a>.`;
+
+        /* ══════════════════════════════════════════════
+           LOGIQUE DU CHATBOT
+        ══════════════════════════════════════════════ */
+
+        const toggle   = document.getElementById('chat-toggle');
+        const chatWin  = document.getElementById('chat-window');
+        const iconOpen = document.getElementById('chat-icon-open');
+        const iconClose= document.getElementById('chat-icon-close');
+        const msgZone  = document.getElementById('chat-messages');
+        const input    = document.getElementById('chat-input');
+        const sendBtn  = document.getElementById('chat-send');
+        const closeBtn = document.getElementById('chat-close-btn');
+        const suggBtns = document.querySelectorAll('.suggestion-btn');
+
+        /* Ouvrir / fermer */
+        function openChat() {
+            chatWin.classList.add('open');
+            iconOpen.style.display  = 'none';
+            iconClose.style.display = 'block';
+            input.focus();
+        }
+        function closeChat() {
+            chatWin.classList.remove('open');
+            iconOpen.style.display  = 'block';
+            iconClose.style.display = 'none';
+        }
+        toggle.addEventListener('click', () => chatWin.classList.contains('open') ? closeChat() : openChat());
+        closeBtn.addEventListener('click', closeChat);
+
+        /* Ajouter un message */
+        function addMessage(role, html) {
+            const wrap   = document.createElement('div');
+            wrap.className = 'msg msg-' + role;
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble';
+            bubble.innerHTML = html;
+            wrap.appendChild(bubble);
+            msgZone.appendChild(wrap);
+            msgZone.scrollTop = msgZone.scrollHeight;
+        }
+
+        /* Typing dots */
+        function showTyping() {
+            const wrap = document.createElement('div');
+            wrap.className = 'msg msg-bot';
+            wrap.id = 'chat-typing';
+            wrap.innerHTML = '<div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+            msgZone.appendChild(wrap);
+            msgZone.scrollTop = msgZone.scrollHeight;
+        }
+        function hideTyping() {
+            const el = document.getElementById('chat-typing');
+            if (el) el.remove();
+        }
+
+        /* Trouver la bonne réponse */
+        function getReply(text) {
+            const lower = text.toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            for (const item of REPLIES) {
+                if (item.keys.some(k => lower.includes(k.normalize('NFD').replace(/[\u0300-\u036f]/g, '')))) {
+                    return item.reply;
+                }
+            }
+            return FALLBACK;
+        }
+
+        /* Échapper HTML utilisateur */
+        function esc(str) {
+            return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        }
+
+        /* Envoyer */
+        function send(text) {
+            if (!text.trim()) return;
+            input.value = '';
+            addMessage('user', esc(text));
+            showTyping();
+
+            /* Délai simulé (300–700 ms) pour paraître naturel */
+            const delay = 300 + Math.random() * 400;
+            setTimeout(() => {
+                hideTyping();
+                addMessage('bot', getReply(text));
+            }, delay);
+        }
+
+        sendBtn.addEventListener('click', () => send(input.value));
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); send(input.value); }
+        });
+
+        /* Boutons de suggestion */
+        suggBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                openChat();
+                send(btn.dataset.msg);
+            });
+        });
+
+    })();
+    </script>
+
+{% endblock %}

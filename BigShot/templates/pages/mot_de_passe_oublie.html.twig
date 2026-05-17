@@ -1,0 +1,155 @@
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Mot de passe oublié — Big Shot Learning Center
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/pages/connexion.css') }}">
+    <style>
+        .mdp-oublie-icon {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, rgba(245,185,42,0.15), rgba(245,185,42,0.05));
+            border: 2px solid rgba(245,185,42,0.3);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem; color: var(--gold);
+        }
+        .succes-box { text-align: center; padding: 1rem 0 0.5rem; }
+        .succes-box .succes-icon {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, rgba(22,163,74,0.12), rgba(22,163,74,0.04));
+            border: 2px solid rgba(22,163,74,0.3); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem; font-size: 2.4rem; color: #16a34a;
+        }
+        .succes-box h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.6rem; font-weight: 700; color: var(--navy);
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.75rem;
+        }
+        .succes-box p { color: var(--gray-text); font-size: 14.5px; line-height: 1.7; max-width: 380px; margin: 0 auto 1rem; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--gray-text); font-size: 13.5px; font-weight: 600;
+            text-decoration: none; transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--navy); }
+        .info-box {
+            background: rgba(245,185,42,0.06); border: 1px solid rgba(245,185,42,0.2);
+            border-left: 4px solid var(--gold); border-radius: 10px;
+            padding: 12px 16px; font-size: 13px; color: var(--gray-text);
+            margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: 10px;
+        }
+        .info-box i { color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+    </style>
+{% endblock %}
+
+{% block body %}
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Espace membre</div>
+                <h1 class="page-hero-title">Mot de passe <span style="color:var(--gold)">oublié</span></h1>
+                <p class="page-hero-desc">Nous allons vous envoyer un lien pour réinitialiser votre accès.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE -->
+    <section class="connexion-section">
+        <div class="container">
+            <div class="connexion-card reveal" style="max-width:560px; margin:0 auto;">
+                <div class="connexion-form-panel" style="border-radius:inherit;">
+
+                    {% if succes %}
+
+                        {# ── Confirmation envoi email ── #}
+                        <div class="succes-box">
+                            <div class="succes-icon">
+                                <i class="bi bi-envelope-check-fill"></i>
+                            </div>
+                            <h4>Email envoyé !</h4>
+                            <p>
+                                Si un compte est associé à cette adresse, vous recevrez un email
+                                contenant un lien valable <strong>60 minutes</strong>.
+                            </p>
+                            <p style="font-size:13px; color:#9ca3af; margin-bottom:2rem;">
+                                Pensez à vérifier vos spams si vous ne le trouvez pas dans votre boîte principale.
+                            </p>
+                            <a href="{{ path('app_connexion') }}" class="btn-gold" style="display:inline-flex; align-items:center; gap:8px;">
+                                <i class="bi bi-box-arrow-in-right"></i> Retour à la connexion
+                            </a>
+                        </div>
+
+                    {% else %}
+
+                        {# ── Formulaire ── #}
+                        <div class="text-center mb-4">
+                            <div class="mdp-oublie-icon">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
+                            <h3 class="connexion-form-title mb-1">Réinitialiser mon mot de passe</h3>
+                            <p class="connexion-form-subtitle">
+                                Saisissez votre adresse email et nous vous enverrons un lien de réinitialisation.
+                            </p>
+                        </div>
+
+                        {% if erreur %}
+                            <div class="flash-error">
+                                <i class="bi bi-exclamation-circle-fill"></i>
+                                {{ erreur }}
+                            </div>
+                        {% endif %}
+
+                        <div class="info-box">
+                            <i class="bi bi-info-circle-fill"></i>
+                            <span>Le lien sera valable <strong>60 minutes</strong>. Après expiration, vous devrez recommencer.</span>
+                        </div>
+
+                        <form method="post" novalidate>
+                            <div class="row g-3">
+
+                                <div class="col-12">
+                                    <div class="form-group-custom">
+                                        <label for="email" class="form-label-custom">Adresse email</label>
+                                        <input
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            class="form-input-custom"
+                                            placeholder="votre@email.tn"
+                                            autocomplete="email"
+                                            required
+                                            autofocus>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn-gold btn-connexion">
+                                        <i class="bi bi-send-fill"></i> Envoyer le lien
+                                    </button>
+                                </div>
+
+                                <div class="col-12 text-center">
+                                    <a href="{{ path('app_connexion') }}" class="back-link">
+                                        <i class="bi bi-arrow-left"></i> Retour à la connexion
+                                    </a>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

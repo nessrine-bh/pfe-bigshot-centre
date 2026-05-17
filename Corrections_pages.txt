@@ -1,0 +1,22 @@
+-- Pages contact : à prendre comme ça
+
+ContactController.php
+ContactType.php
+MessageContact.php
+contact.html.twig
+contact.js
+
+
+
+--- Pages modifiées : 
+à propos : 
+modification section timline et certification - partenaires 
+assets images : steg-logo isg-junior-gabes-logo cnfcpp-logo scg-logo user-man1 user-man2 user-admin user-woman-1 user-woman-2
+logo.png (fond cercle)
+contact :
+les informations du centre
+footer 
+nav
+index
+Big Shot Training Center
+

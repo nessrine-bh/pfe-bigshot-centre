@@ -1,0 +1,294 @@
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    À propos — Big Shot Learning Center
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/pages/a-propos.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Notre histoire</div>
+                <h1 class="page-hero-title">À propos de <span style="color:var(--gold)">Big Shot</span></h1>
+                <p class="page-hero-desc">Un centre de formation né de la conviction que chaque professionnel tunisien mérite les meilleurs outils pour réussir.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="py-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 reveal">
+                    <div class="mission-img-wrap">
+						<img src="{{ asset('assets/a-propos-image-1.jpg') }}"
+							alt="Équipe Big Shot en formation" class="mission-img">
+						<div class="mission-year-badge">
+							<div class="mission-year">2022</div>
+							<div class="mission-year-label">Fondé à Gabès</div>
+						</div>
+					</div>
+				</div>
+                    
+				<div class="col-lg-6 reveal">
+					<div class="section-eyebrow">Notre mission</div>
+					<h2 class="section-title mb-4">Former pour <span>transformer</span></h2>
+					<p class="about-body-text mb-3">
+						Big Shot Training Center a été fondé en 2014 à Tunis avec une ambition claire : offrir aux professionnels et entreprises tunisiennes des formations à la hauteur des standards internationaux, ancrées dans la réalité du marché local.
+					</p>
+					<p class="about-body-text mb-4">
+						Agréé par l'Etat et le CNFCPP, notre centre accompagne chaque année des centaines d'apprenants — cadres, managers, entrepreneurs et jeunes diplômés — dans leur montée en compétences et leur évolution professionnelle.
+					</p>
+					<div class="row g-3">
+						<div class="col-6">
+							<div class="mini-stat-card">
+								<div class="mini-stat-num">1 200<span>+</span></div>
+								<div class="mini-stat-label">Apprenants formés</div>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="mini-stat-card">
+								<div class="mini-stat-num">48<span>+</span></div>
+								<div class="mini-stat-label">Modules disponibles</div>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="mini-stat-card">
+								<div class="mini-stat-num">96<span>%</span></div>
+								<div class="mini-stat-label">Taux de satisfaction</div>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="mini-stat-card">
+								<div class="mini-stat-num">4<span>+</span></div>
+								<div class="mini-stat-label">Ans d'expérience</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- VALEURS -->
+	<section class="valeurs-section py-section">
+		<div class="container">
+			<div class="text-center mb-5 reveal">
+				<div class="section-eyebrow justify-content-center">Ce qui nous guide</div>
+				<h2 class="section-title">Nos <span>valeurs</span></h2>
+			</div>
+			<div class="row g-4">
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="valeur-card">
+						<div class="valeur-icon"><i class="bi bi-trophy"></i></div>
+						<h4 class="valeur-title">Excellence</h4>
+						<p class="valeur-desc">Nous ne faisons aucun compromis sur la qualité pédagogique. Chaque formation est conçue et dispensée par des experts du terrain.</p>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="valeur-card">
+						<div class="valeur-icon"><i class="bi bi-people"></i></div>
+						<h4 class="valeur-title">Proximité</h4>
+						<p class="valeur-desc">Des groupes à taille humaine, un suivi personnalisé et un accompagnement post-formation pour garantir votre réussite.</p>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="valeur-card">
+						<div class="valeur-icon"><i class="bi bi-lightbulb"></i></div>
+						<h4 class="valeur-title">Innovation</h4>
+						<p class="valeur-desc">Des méthodes pédagogiques modernes, des outils digitaux et des contenus constamment mis à jour selon les besoins du marché.</p>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="valeur-card">
+						<div class="valeur-icon"><i class="bi bi-patch-check"></i></div>
+						<h4 class="valeur-title">Intégrité</h4>
+						<p class="valeur-desc">Transparence sur nos tarifs, certifications et résultats. Nous tenons nos engagements envers chaque apprenant.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- TIMELINE -->
+	<section class="timeline-section py-section">
+		<div class="container">
+			<div class="text-center mb-5 reveal">
+				<div class="section-eyebrow justify-content-center">Notre parcours</div>
+				<h2 class="section-title">Une décennie <span>d'excellence</span></h2>
+			</div>
+			<div class="timeline">
+				<div class="timeline-item reveal">
+					<div class="timeline-dot"></div>
+					<div class="timeline-date">2022</div>
+					<div class="timeline-card">
+						<h5>Création du centre</h5>
+						<p>Ouverture du premier centre Big Shot à Cité Ezzouhour 1, Mtorech, Gabès.
+						 Lancement des premières formations en management et bureautique.</p>
+					</div>
+				</div>
+				<div class="timeline-item reveal">
+					<div class="timeline-dot"></div>
+					<div class="timeline-date">2023</div>
+					<div class="timeline-card">
+						<h5>Agrément ATFP</h5>
+						<p>Obtention de l'agrément officiel de l'Agence Tunisienne de la Formation Professionnelle. Éligibilité aux financements FONAPRAM.</p>
+					</div>
+				</div>
+				
+				<div class="timeline-item reveal">
+					<div class="timeline-dot"></div>
+					<div class="timeline-date">2024</div>
+					<div class="timeline-card">
+						<h5>Plateforme e-learning</h5>
+						<p>Lancement des formations en distanciel et hybride. Big Shot s'adapte aux nouveaux modes de travail et d'apprentissage.</p>
+					</div>
+				</div>
+				<div class="timeline-item reveal">
+					<div class="timeline-dot"></div>
+					<div class="timeline-date">2025</div>
+					<div class="timeline-card">
+						<h5>Certification CNFCPP</h5>
+						<p>Obtention de la certification du Centre National de Formation Continue et de Promotion Professionnelle.</p>
+					</div>
+				</div>
+				<div class="timeline-item reveal">
+					<div class="timeline-dot"></div>
+					<div class="timeline-date">2026</div>
+					<div class="timeline-card">
+						<h5>Big Shot aujourd'hui</h5>
+						<p>Plus de 1 200 apprenants formés, 48 modules actifs, 96% de satisfaction. Le centre de référence en Tunisie.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ÉQUIPE -->
+	<section class="equipe-section py-section">
+		<div class="container">
+			<div class="text-center mb-5 reveal">
+				<div class="section-eyebrow justify-content-center">Les visages de Big Shot</div>
+				<h2 class="section-title">Notre <span>équipe</span></h2>
+			</div>
+			<div class="row g-4 justify-content-center">
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="team-card">
+						<div class="team-avatar">KH</div>
+						<div class="team-info">
+							<div class="team-name">Mme Mabrouka Saafi</div>
+							<div class="team-role">Directeur Général & Fondateur</div>
+							<p class="team-bio">10 ans d'expérience en développement RH et formation professionnelle 
+							en Tunisie et à l'international.</p>
+							<div class="team-socials"><a href="#"><i class="bi bi-linkedin"></i></a></div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="team-card">
+						<div class="team-avatar">RB</div>
+						<div class="team-info">
+							<div class="team-name">Rania Belhadj</div>
+							<div class="team-role">Responsable Pédagogique</div>
+							<p class="team-bio">Experte en ingénierie de formation, ancienne responsable formation chez plusieurs multinationales basées à Tunis.</p>
+							<div class="team-socials"><a href="#"><i class="bi bi-linkedin"></i></a></div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="team-card">
+						<div class="team-avatar">AM</div>
+						<div class="team-info">
+							<div class="team-name">Anis Mzoughi</div>
+							<div class="team-role">Formateur Senior — Digital</div>
+							<p class="team-bio">Consultant en transformation digitale, certifié Google et Meta. Intervient auprès des PME et grandes entreprises tunisiennes.</p>
+							<div class="team-socials"><a href="#"><i class="bi bi-linkedin"></i></a></div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="team-card">
+						<div class="team-avatar">NB</div>
+						<div class="team-info">
+							<div class="team-name">Nour Ben Salem</div>
+							<div class="team-role">Formatrice — Management & RH</div>
+							<p class="team-bio">Coach certifiée ICF, spécialisée en leadership et développement organisationnel. Ancienne DRH d'un groupe industriel tunisien.</p>
+							<div class="team-socials"><a href="#"><i class="bi bi-linkedin"></i></a></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CERTIFICATIONS -->
+	<section class="certifs-section py-section">
+		<div class="container">
+			<div class="text-center mb-5 reveal">
+				<div class="section-eyebrow justify-content-center">Reconnaissance officielle</div>
+				<h2 class="section-title">Agréments & <span>partenaires</span></h2>
+			</div>
+			<div class="row g-4 justify-content-center">
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="certif-card">
+						<div class="certif-icon"><i class="bi bi-award-fill"></i></div>
+						<div class="certif-name">STEG</div>
+						<div class="certif-desc">Société Tunisienne de l'éléctricité et de gaz, créé depuis 1962</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="certif-card">
+						<div class="certif-icon"><i class="bi bi-patch-check-fill"></i></div>
+						<div class="certif-name">CNFCPP</div>
+						<div class="certif-desc">Centre National de Formation Continue et de Promotion Professionnelle — Certifié 2023</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="certif-card">
+						<div class="certif-icon"><i class="bi bi-bank"></i></div>
+						<div class="certif-name">ISG-GABÈS Junior Entreprise</div>
+						<div class="certif-desc">Une organisation estudiantine professionnelle 
+						à but non lucratif implantée au sein de l’Institut supérieur de gestion de Gabès le 08/09/2017.</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 reveal">
+					<div class="certif-card">
+						<div class="certif-icon"><i class="bi bi-building"></i></div>
+						<div class="certif-name">AEISEC</div>
+						<div class="certif-desc">Une organisation non gouvernementale à but non lucratif dotée du statut consultatif auprès du Conseil économique et 
+						social des Nations Unies (ECOSOC), affiliée au DPI des Nations Unies, membre de l'ICMYO et reconnue par l'UNESCO.</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="cta-band">
+		<div class="container position-relative" style="z-index:2">
+			<div class="row align-items-center g-4">
+				<div class="col-lg-7 reveal">
+					<h2>Envie de rejoindre <span style="color:var(--navy-dark);text-decoration:underline;text-underline-offset:6px">l'aventure</span> ?</h2>
+					<p class="mt-2">Découvrez nos formations ou contactez-nous pour un accompagnement personnalisé selon vos besoins.</p>
+				</div>
+				<div class="col-lg-5 text-lg-end reveal">
+					<div class="d-flex gap-3 justify-content-lg-end flex-wrap">
+						<a href="{{ path('app_formations') }}" class="btn-navy"><i class="bi bi-journal-bookmark"></i> Voir les formations</a>
+						<a href="{{ path('app_contact') }}" style="display:inline-flex;align-items:center;gap:8px;color:var(--navy-dark);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:1px;text-decoration:none;border-bottom:2px solid var(--navy-dark);padding-bottom:2px">
+							<i class="bi bi-telephone"></i> Nous contacter
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+{% endblock %}

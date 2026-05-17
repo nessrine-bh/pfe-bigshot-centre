@@ -1,0 +1,97 @@
+{# templates/admin/profil-admin.html.twig #}
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}
+    Mon profil
+{% endblock %}
+{% block page_title %}
+    Mon profil
+{% endblock %}
+
+{% block contenu %}
+
+    {% set niveauxEtudes = {
+        'sans_diplome' : 'Sans diplôme',
+        'primaire'     : 'Primaire',
+        'college'      : 'Collège',
+        'lycee'        : 'Lycée',
+        'bac'          : 'Bac',
+        'bac2'         : 'Bac +2 (BTS, DUT, ...)',
+        'bac3'         : 'Bac +3 (Licence)',
+        'bac5'         : 'Bac +5 (Master, Ingénieur, ...)',
+        'master'       : 'Master',
+        'doctorat'     : 'Doctorat',
+        'autre'        : 'Autre',
+    } %}
+
+    {# En-tête avec nom et avatar #}
+    <div class="admin-profil-header">
+        	<div class="admin-profil-avatar-lg">
+            	{% if profil.photoProfil %}
+					<img src="{{ asset('uploads/photos/' ~ profil.photoProfil) }}"
+						alt="Photo de profil"
+						style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                {% else %}
+                    {{ profil.prenom|first|upper }}{{ profil.nom|first|upper }}
+                {% endif %}
+            </div>
+            <div class="admin-profil-info">
+                <h2>{{ profil.civilite }} {{ profil.prenom }} {{ profil.nom }}</h2>
+                <p>{{ app.user.email }}</p>
+            </div>
+	</div>
+
+	{# Détails du profil #}
+	<div class="admin-card">
+		<div class="admin-card-header">
+			<span class="admin-card-title">Informations personnelles</span>
+			<a href="{{ path('admin_profil_completer') }}" class="btn-navy" style="font-size:13px; padding: 7px 18px;">
+				<i class="bi bi-pencil"></i> Modifier
+			</a>
+		</div>
+		<div class="admin-card-body">
+
+			<div class="admin-profil-row">
+				<i class="bi bi-telephone"></i>
+				<span class="profil-label">Téléphone</span>
+				<span class="profil-value">{{ profil.telephone ?? '—' }}</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-calendar"></i>
+				<span class="profil-label">Date de naissance</span>
+				<span class="profil-value">
+					{{ profil.dateNaissance ? profil.dateNaissance|date('d/m/Y') : '—' }}
+				</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-geo-alt"></i>
+				<span class="profil-label">Ville</span>
+				<span class="profil-value">{{ profil.ville ?? '—' }}</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-mortarboard"></i>
+				<span class="profil-label">Niveau d'études</span>
+				<span class="profil-value">
+					{{ profil.niveauEtudes ? niveauxEtudes[profil.niveauEtudes] ?? profil.niveauEtudes : '—' }}
+				</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-briefcase"></i>
+				<span class="profil-label">Profession</span>
+				<span class="profil-value">{{ profil.profession ?? '—' }}</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-building"></i>
+				<span class="profil-label">Entreprise</span>
+				<span class="profil-value">{{ profil.entreprise ?? '—' }}</span>
+			</div>
+
+		</div>
+	</div>
+
+{% endblock %}

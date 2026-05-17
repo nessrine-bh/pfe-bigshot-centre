@@ -1,0 +1,245 @@
+{# templates/admin/tableau-de-bord.html.twig #}
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}
+    Tableau de bord — Admin
+{% endblock %}
+{% block page_title %}
+    Tableau de bord
+{% endblock %}
+
+{% block contenu %}
+
+    <div class="admin-page-header">
+        <h1>Bonjour, {{ app.user.profil.prenom }} 👋</h1>
+        <p>Bienvenue sur votre espace d'administration.</p>
+    </div>
+
+    {# Cartes statistiques — à remplir plus tard avec de vraies données #}
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon gold"><i class="bi bi-mortarboard"></i></div>
+                <div>
+                    <div class="admin-stat-num">{{ totalFormations }}</div>
+                    <div class="admin-stat-label">Formations</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="admin-stat-card" style="align-items: stretch;">
+                <div class="admin-stat-icon navy" style="align-self:center;"><i class="bi bi-people"></i></div>
+                <div style="flex:1;">
+                    <div class="admin-stat-num">{{ totalUtilisateurs }}</div>
+                    <div class="admin-stat-label">Utilisateurs</div>
+                </div>
+                <div class="d-flex flex-column justify-content-center gap-1" style="border-left: 1px solid #E8EDF5; padding-left: 12px;">
+                    <span style="font-size:11px; color:var(--navy); white-space:nowrap;">
+                        <i class="bi bi-mortarboard-fill me-1"></i>{{ totalApprenants }} apprenants
+                    </span>
+                    <span style="font-size:11px; color:var(--gold-dark); white-space:nowrap;">
+                        <i class="bi bi-person-badge-fill me-1"></i>{{ totalResponsables }} responsables
+                    </span>
+                    <span style="font-size:11px; color:#dc2626; white-space:nowrap;">
+                        <i class="bi bi-shield-lock-fill me-1"></i>{{ totalAdmins }} admins
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon green"><i class="bi bi-check-circle"></i></div>
+                <div>
+                    <div class="admin-stat-num">{{ totalInscriptions }}</div>
+                    <div class="admin-stat-label">Inscriptions</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon red"><i class="bi bi-envelope"></i></div>
+                <div>
+                    <div class="admin-stat-num">{{ totalMessages }}</div>
+                    <div class="admin-stat-label">Messages</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# ── TABS NAVIGATION ─────────────────────── #}
+    <div class="admin-tabs-header">
+        <div class="admin-tab-item active" data-tab="section-utilisateurs">
+            <i class="bi bi-people me-1"></i> Utilisateurs
+            <span class="badge ms-1" style="background:var(--navy); color:white; border-radius:20px; padding: 2px 8px;">{{ totalUtilisateurs }}</span>
+        </div>
+        <div class="admin-tab-item" data-tab="section-formations">
+            <i class="bi bi-mortarboard me-1"></i> Formations
+            <span class="badge ms-1" style="background:var(--navy); color:white; border-radius:20px; padding: 2px 8px;">{{ totalFormations }}</span>
+        </div>
+        <div class="admin-tab-item" data-tab="section-inscriptions">
+            <i class="bi bi-check-circle me-1"></i> Inscriptions
+            <span class="badge ms-1" style="background:var(--navy); color:white; border-radius:20px; padding: 2px 8px;">{{ totalInscriptions }}</span>
+        </div>
+        <div class="admin-tab-item" data-tab="section-messages">
+            <i class="bi bi-envelope me-1"></i> Messages
+            <span class="badge ms-1" style="background:var(--navy); color:white; border-radius:20px; padding: 2px 8px;">{{ totalMessages }}</span>
+        </div>
+    </div>
+    
+    {# ── TABS CONTENT ─────────────────────────── #}
+    <div class="mt-3" id="dashboardTabsContent">
+
+        {# Utilisateurs #}
+        <div class="admin-tab-pane" id="section-utilisateurs" role="tabpanel">
+            <div class="admin-card">
+                <div class="admin-card-body p-0">
+                    <table class="table table-hover mb-0" style="font-size:14px;">
+                        <thead style="background:var(--off-white);">
+                            <tr>
+                                <th style="padding: 12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">#</th>
+                                <th style="padding: 12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Email</th>
+                                <th style="padding: 12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Mot de passe</th>
+                                <th style="padding: 12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Rôle</th>
+                                <th style="padding: 12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Vérifié</th>
+                                <th style="padding: 12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for utilisateur in utilisateurs %}
+                                <tr>
+                                    <td style="padding: 12px 16px; color:var(--gray-text);">{{ utilisateur.id }}</td>
+                                    <td style="padding: 12px 16px;">
+                                        <div style="font-weight:600; color:var(--navy-dark);">{{ utilisateur.email }}</div>
+                                        {% if utilisateur.profil %}
+                                            <div style="font-size:12px; color:var(--gray-text);">
+                                                {{ utilisateur.profil.prenom }} {{ utilisateur.profil.nom }}
+                                            </div>
+                                        {% endif %}
+                                    </td>
+                                    <td style="padding: 12px 16px;">
+                                        {# On affiche juste les 10 premiers caractères du hash #}
+                                        <span style="font-family:monospace; font-size:12px; color:var(--gray-text); background:var(--gray-light); padding: 3px 8px; border-radius:6px;">
+                                            {{ utilisateur.password|slice(0, 10) }}••••••
+                                        </span>
+                                    </td>
+                                    <td style="padding: 12px 16px;">
+                                        {% for role in utilisateur.roles %}
+                                            {% if role == 'ROLE_ADMIN' %}
+                                                <span class="badge" style="background:rgba(220,38,38,0.1); color:#dc2626; font-size:11px;">
+                                                    <i class="bi bi-shield-lock-fill me-1"></i>Admin
+                                                </span>
+                                            {% elseif role == 'ROLE_RESPONSABLE_FORMATION' %}
+                                                <span class="badge" style="background:rgba(245,185,42,0.12); color:var(--gold-dark); font-size:11px;">
+                                                    <i class="bi bi-person-badge-fill me-1"></i>Responsable
+                                                </span>
+                                            {% elseif role == 'ROLE_APPRENANT' %}
+                                                <span class="badge" style="background:rgba(30,58,123,0.1); color:var(--navy); font-size:11px;">
+                                                    <i class="bi bi-mortarboard-fill me-1"></i>Apprenant
+                                                </span>
+                                            {% elseif role == 'ROLE_USER' %}
+                                                {# On ignore ROLE_USER car il est attribué automatiquement à tous #}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </td>
+                                    <td style="padding: 12px 16px;">
+                                        {% if utilisateur.isVerified %}
+                                            <span style="color:#16a34a; font-size:13px;"><i class="bi bi-check-circle-fill"></i></span>
+                                        {% else %}
+                                            <span style="color:#dc2626; font-size:13px;"><i class="bi bi-x-circle-fill"></i></span>
+                                        {% endif %}
+                                    </td>
+                                    <td style="padding: 12px 16px;">
+                                        <div class="d-flex gap-2">
+                                            <a href="#" class="btn-card" style="padding: 5px 12px; font-size:12px; background:var(--navy);">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a href="#" class="btn-card" style="padding: 5px 12px; font-size:12px; background:var(--gold-dark);">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a href="#" class="btn-card" style="padding: 5px 12px; font-size:12px; background:#dc2626;">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        {# Formations #}
+        <div class="admin-tab-pane" id="section-formations" role="tabpanel">
+            <div class="admin-card">
+                <div class="admin-card-body" style="color:var(--gray-text); font-size:14px; text-align:center; padding: 2rem;">
+                    <i class="bi bi-hourglass" style="font-size:2rem; opacity:0.3;"></i>
+                    <p class="mt-2">Cette section sera disponible une fois l'entité Formation créée.</p>
+                </div>
+            </div>
+        </div>
+
+        {# Inscriptions #}
+        <div class="admin-tab-pane" id="section-inscriptions" role="tabpanel">
+            <div class="admin-card">
+                <div class="admin-card-body" style="color:var(--gray-text); font-size:14px; text-align:center; padding: 2rem;">
+                    <i class="bi bi-hourglass" style="font-size:2rem; opacity:0.3;"></i>
+                    <p class="mt-2">Cette section sera disponible une fois l'entité Inscription créée.</p>
+                </div>
+            </div>
+        </div>
+
+        {# Messages #}
+        <div class="admin-tab-pane" id="section-messages" role="tabpanel">
+            <div class="admin-card">
+                <div class="admin-card-body" style="color:var(--gray-text); font-size:14px; text-align:center; padding: 2rem;">
+                    <i class="bi bi-hourglass" style="font-size:2rem; opacity:0.3;"></i>
+                    <p class="mt-2">Cette section sera disponible une fois l'entité Message créée.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        const tabMap = {
+            '#utilisateurs' : 'section-utilisateurs',
+            '#formations'   : 'section-formations',
+            '#inscriptions' : 'section-inscriptions',
+            '#messages'     : 'section-messages',
+        };
+
+        function activerTab(tabPaneId) {
+            document.querySelectorAll('.admin-tab-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-tab-pane').forEach(el => el.classList.remove('active'));
+
+            const pane = document.getElementById(tabPaneId);
+            const item = document.querySelector(`[data-tab="${tabPaneId}"]`);
+            if (pane) pane.classList.add('active');
+            if (item) item.classList.add('active');
+        }
+
+        function activerTabDepuisHash() {
+            const hash = window.location.hash;
+            const tabPaneId = tabMap[hash] || 'section-utilisateurs';
+            activerTab(tabPaneId);
+        }
+
+        document.querySelectorAll('.admin-tab-item').forEach(item => {
+            item.addEventListener('click', function () {
+                const tabPaneId = this.dataset.tab;
+                history.pushState(null, null, '#' + tabPaneId.replace('section-', ''));
+                activerTab(tabPaneId);
+            });
+        });
+
+        activerTabDepuisHash();
+        window.addEventListener('hashchange', activerTabDepuisHash);
+    </script>
+{% endblock %}

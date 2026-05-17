@@ -1,0 +1,247 @@
+/* ═══════════════════════════════════════════════════════
+   Big Shot — connexion.css
+═══════════════════════════════════════════════════════ */
+
+.connexion-section {
+  padding: 5rem 0 6rem;
+  background: var(--off-white);
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+}
+
+.connexion-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid #E8EDF5;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(30, 58, 123, 0.08);
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ─── PANNEAU GAUCHE ─────────────────────── */
+.connexion-side {
+  background: var(--navy-dark);
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+}
+.connexion-side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(245,185,42,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,185,42,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.connexion-side::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  right: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,185,42,0.12) 0%, transparent 70%);
+}
+.connexion-side-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+.connexion-side-logo span { color: var(--gold); }
+.connexion-side-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--white);
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+.connexion-side-title span { color: var(--gold); }
+.connexion-side-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+.connexion-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.connexion-perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 0.8rem;
+}
+.connexion-perks li i {
+  color: var(--gold);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.connexion-register-link {
+  margin-top: 2.5rem;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  position: relative;
+  z-index: 1;
+}
+.connexion-register-link a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+.connexion-register-link a:hover { text-decoration: underline; }
+
+/* ─── PANNEAU DROIT ──────────────────────── */
+.connexion-form-panel {
+  padding: 3rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.connexion-form-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--navy-dark);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.connexion-form-subtitle {
+  font-size: 13.5px;
+  color: var(--gray-text);
+  margin-bottom: 2rem;
+}
+
+/* ─── CHAMPS ─────────────────────────────── */
+.form-group-custom { margin-bottom: 0; }
+.form-label-custom {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy-dark);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.form-input-custom {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #E2E7F0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Barlow', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input-custom:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(30, 58, 123, 0.09);
+}
+.form-input-custom.is-invalid {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.08);
+}
+.form-input-custom::placeholder { color: #B0B8CC; }
+
+/* ─── REMEMBER ME ────────────────────────── */
+.connexion-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.connexion-remember input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+.connexion-remember label {
+  font-size: 13px;
+  color: var(--gray-text);
+  cursor: pointer;
+}
+
+/* ─── MOT DE PASSE OUBLIÉ ────────────────── */
+.connexion-forgot {
+  font-size: 13px;
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 600;
+}
+.connexion-forgot:hover { text-decoration: underline; }
+
+/* ─── BOUTON ─────────────────────────────── */
+.btn-connexion {
+  width: 100%;
+  justify-content: center;
+  font-size: 16px;
+  padding: 14px;
+}
+
+/* ─── ERREUR ─────────────────────────────── */
+.flash-error {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-left: 4px solid #dc3545;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: #991B1B;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.2rem;
+}
+
+/* ─── ALERTE COMPTE NON VÉRIFIÉ ──────────── */
+.flash-warning {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-left: 4px solid #F59E0B;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: #92400E;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.2rem;
+}
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media (max-width: 991px) {
+  .connexion-side { min-height: auto; padding: 2rem; }
+  .connexion-form-panel { padding: 2rem 1.5rem; }
+}
+@media (max-width: 576px) {
+  .connexion-section { padding: 2rem 0 3rem; }
+  .connexion-form-panel { padding: 1.5rem 1.2rem; }
+}

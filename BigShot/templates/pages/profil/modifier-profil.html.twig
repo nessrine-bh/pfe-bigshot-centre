@@ -1,0 +1,353 @@
+{# =============================================================
+templates/pages/profil/modifier-profil.html.twig
+
+PAGE : Formulaire de modification du profil utilisateur
+
+Ce template est calqué sur la structure de la page d'inscription.
+Il affiche tous les champs du profil modifiables par l'utilisateur.
+
+Variables reçues depuis ProfilUtilisateurControleur::modifier() :
+- formulaire : objet FormView → tous les champs à afficher
+- profil     : entité ProfilUtilisateur → pour l'aperçu photo
+============================================================= #}
+
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Modifier mon profil — Big Shot Learning Center
+{% endblock %}
+
+{% block stylesheets %}
+    {# On réutilise la feuille de style de la page d'inscription
+    car les classes CSS (form-input-custom, form-section-divider...)
+    sont les mêmes. Pas besoin de dupliquer le CSS. #}
+    <link rel="stylesheet" href="{{ asset('css/pages/inscription.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    {# ── BANDEAU HERO ─────────────────────────────────────────────────────────
+    Section visuelle commune à toutes les pages du site.
+    ──────────────────────────────────────────────────────────────────────── #}
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Espace membre</div>
+                <h1 class="page-hero-title">Modifier mon <span style="color:var(--gold)">profil</span></h1>
+            </div>
+        </div>
+    </section>
+
+    {# ── SECTION PRINCIPALE ───────────────────────────────────────────────────
+    Même structure que la page d'inscription : card à deux colonnes.
+    ─────────────────────────────────────────────────────────────────────── #}
+    <section class="inscription-section">
+        <div class="container">
+            <div class="inscription-card reveal">
+                <div class="row g-0">
+
+                    {# ====================================================================
+                    PANNEAU GAUCHE (4/12) — Décoratif + résumé
+                    Affiche la photo actuelle et un rappel des informations.
+                    ==================================================================== #}
+                    <div class="col-lg-4 inscription-side">
+
+                        <div class="inscription-side-logo">Big <span>Shot</span></div>
+                        <h2 class="inscription-side-title">Mon<br><span>espace personnel</span></h2>
+                        <p class="inscription-side-desc">
+                            Mettez à jour vos informations personnelles et professionnelles.
+                        </p>
+
+                        {# ── Aperçu de la photo actuelle ──────────────────────────────
+                        On affiche la photo déjà en base, ou une icône si aucune photo.
+                        asset() génère l'URL complète vers /public/uploads/photos/...
+                        ──────────────────────────────────────────────────────────── #}
+                        <div class="text-center my-3">
+                            {% if profil.photoProfil %}
+                                <img src="{{ asset('uploads/photos/' ~ profil.photoProfil) }}"
+                                    class="rounded-circle"
+                                    alt="Photo de profil actuelle"
+                                    style="width:90px; height:90px; object-fit:cover; border:3px solid var(--gold);">
+                            {% else %}
+                                <div class="mx-auto d-flex align-items-center justify-content-center rounded-circle"
+                                    style="width:90px; height:90px; background:rgba(255,255,255,0.15); color:var(--gold); font-size:2.5rem;">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                            {% endif %}
+                            <p style="color:rgba(255,255,255,0.7); font-size:13px; margin-top:8px;">
+                                Photo actuelle
+                            </p>
+                        </div>
+
+                        <ul class="inscription-perks">
+                            <li><i class="bi bi-person-badge"></i> Profil visible par vos formateurs</li>
+                            <li><i class="bi bi-shield-lock"></i> Données sécurisées & confidentielles</li>
+                        </ul>
+
+                        <div class="inscription-login-link">
+                            <a href="{{ path('app_profil') }}">
+                                <i class="bi bi-arrow-left me-1"></i> Retour à mon profil
+                            </a>
+                        </div>
+
+                    </div>
+                    {# ── FIN PANNEAU GAUCHE ── #}
+
+                    {# ====================================================================
+                    PANNEAU DROIT (8/12) — Formulaire de modification
+                    ==================================================================== #}
+                    <div class="col-lg-8 inscription-form-panel">
+
+                        <h3 class="inscription-form-title">Mes informations</h3>
+                        <p class="inscription-form-subtitle">
+                            Les champs marqués d'un <span style="color:var(--gold-dark)">*</span> sont obligatoires.
+                        </p>
+
+                        {# ── Messages flash ───────────────────────────────────────────
+                        Les messages flash sont des notifications temporaires stockées
+                        en session. Ils sont ajoutés dans le contrôleur via addFlash()
+                        et affichés une seule fois, puis supprimés automatiquement.
+                        ──────────────────────────────────────────────────────────── #}
+                        {% for message in app.flashes('succes') %}
+                            <div class="alert alert-success mb-3">
+                                <i class="bi bi-check-circle-fill me-2"></i>{{ message }}
+                            </div>
+                        {% endfor %}
+
+                        {% for message in app.flashes('danger') %}
+                            <div class="flash-error">
+                                <i class="bi bi-exclamation-circle-fill me-1"></i>{{ message }}
+                            </div>
+                        {% endfor %}
+
+                        {# ── Ouverture du formulaire ───────────────────────────────────
+                        enctype="multipart/form-data" est OBLIGATOIRE pour l'upload
+                        de fichiers. Sans ça, le fichier photo ne sera pas transmis
+                        au serveur lors de la soumission.
+                        novalidate désactive la validation HTML5 du navigateur pour
+                        laisser Symfony gérer toutes les erreurs côté serveur.
+                        ──────────────────────────────────────────────────────────── #}
+                        {{ 
+                            form_start(formulaire, {
+                                attr: {
+                                    novalidate: 'novalidate',
+                                    enctype: 'multipart/form-data',
+                                    id: 'modifierProfilForm'
+                                }
+                            }) 
+                        }}
+
+                        {# ── SECTION : Photo de profil ────────────────────────────────
+                        On place la photo en premier pour qu'elle soit visible
+                        immédiatement à l'ouverture du formulaire.
+                        ──────────────────────────────────────────────────────────── #}
+                        <div class="form-section-divider">
+                            <span>Photo de profil</span>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.fichierPhoto, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    <div class="d-flex align-items-center gap-3">
+                                        {# Aperçu de la photo : mis à jour en temps réel par inscription.js
+                                        Si une photo existe, on l'affiche. Sinon, on affiche le placeholder. #}
+                                        <img id="photoPreview"
+                                            src="{{ profil.photoProfil
+                                            ? asset('uploads/photos/' ~ profil.photoProfil)
+                                            : asset('assets/avatar-placeholder.png') }}"
+                                            alt="Aperçu"
+                                            style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--gold);">
+                                        <div class="flex-grow-1">
+                                            {{ form_widget(formulaire.fichierPhoto, { attr: { id: 'modifier_profil_fichierPhoto' } }) }}
+                                            {{ form_errors(formulaire.fichierPhoto) }}
+                                        </div>
+                                    </div>
+                                    <small class="text-muted d-block" style="padding-left: calc(72px + 1rem);">
+                                        JPG ou PNG · max 2 Mo · Laisser vide pour conserver la photo actuelle
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# ── SECTION : Informations personnelles ──────────────────────
+                        form_label()  → génère le <label> (texte descriptif du champ)
+                        form_widget() → génère le <input> ou <select> (champ de saisie)
+                        form_errors() → affiche les erreurs de validation sous le champ
+                        ──────────────────────────────────────────────────────────── #}
+                        <div class="form-section-divider">
+                            <span>Informations personnelles</span>
+                        </div>
+                        <div class="row g-3">
+                            {# Civilité sur 1/3 de la ligne, le reste est laissé vide #}
+                            <div class="col-md-4">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.civilite, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    {{ form_widget(formulaire.civilite, {
+                                    attr: { class: 'form-input-custom' }
+                                    }) }}
+                                    {{ form_errors(formulaire.civilite) }}
+                                </div>
+                            </div>
+                            <div class="col-md-8"></div>
+
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.prenom, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    {# is-invalid : classe Bootstrap qui met le champ en rouge si erreur #}
+                                    {{ form_widget(formulaire.prenom, {
+                                    attr: { class: 'form-input-custom' ~ (form_errors(formulaire.prenom) is not empty ? ' is-invalid' : '') }
+                                    }) }}
+                                    {{ form_errors(formulaire.prenom) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.nom, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    {{ form_widget(formulaire.nom, {
+                                    attr: { class: 'form-input-custom' ~ (form_errors(formulaire.nom) is not empty ? ' is-invalid' : '') }
+                                    }) }}
+                                    {{ form_errors(formulaire.nom) }}
+                                </div>
+                            </div>
+
+                            {# Date de naissance sur 5/12, le reste est laissé vide
+                            pour éviter que le champ soit trop large #}
+                            <div class="col-md-5">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.dateNaissance, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    {{ form_widget(formulaire.dateNaissance, {
+                                    attr: { class: 'form-input-custom' }
+                                    }) }}
+                                </div>
+                            </div>
+                            <div class="col-md-7"></div>
+
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.telephone, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    {{ form_widget(formulaire.telephone, {
+                                    attr: { class: 'form-input-custom' }
+                                    }) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.ville, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    {{ form_widget(formulaire.ville, {
+                                    attr: { class: 'form-input-custom' }
+                                    }) }}
+                                </div>
+                            </div>
+
+                        </div>
+                        {# ── FIN ROW informations personnelles ── #}
+
+                        {# ── SECTION : Informations professionnelles ───────────────────
+                        Champs facultatifs (required: false dans le FormType).
+                        ──────────────────────────────────────────────────────────── #}
+                        <div class="form-section-divider">
+                            <span>Informations professionnelles</span>
+                        </div>
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.niveauEtudes, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    {{ form_widget(formulaire.niveauEtudes, {
+                                    attr: { class: 'form-input-custom' }
+                                    }) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.profession, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    {{ form_widget(formulaire.profession, {
+                                    attr: { class: 'form-input-custom' }
+                                    }) }}
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    {{ form_label(formulaire.entreprise, null, {
+                                    label_attr: { class: 'form-label-custom' }
+                                    }) }}
+                                    {{ form_widget(formulaire.entreprise, {
+                                    attr: { class: 'form-input-custom' }
+                                    }) }}
+                                </div>
+                            </div>
+
+                        </div>
+                        {# ── FIN ROW informations professionnelles ── #}
+
+                        {# ── Boutons d'action ─────────────────────────────────────────
+                        form_rest() affiche les champs non encore rendus manuellement,
+                        notamment le token CSRF (sécurité anti-falsification de requête).
+                        NE JAMAIS l'oublier !
+                        ──────────────────────────────────────────────────────────── #}
+                        {{ form_rest(formulaire) }}
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-12">
+                                <button type="submit" class="btn-primary-custom btn-primary-custom--gold">
+                                    <i class="bi bi-check-lg me-1"></i> Enregistrer les modifications
+                                </button>
+                                <a href="{{ path('app_profil') }}"
+                                    class="btn-cancel-custom ms-2">
+                                    <i class="bi bi-arrow-left me-1"></i> Annuler
+                                </a>
+                            </div>
+                        </div>
+
+                        {# form_end() ferme la balise </form>.
+                        Il affiche aussi les champs restants non rendus si form_rest()
+                        n'a pas été appelé. Ici on a déjà appelé form_rest() donc
+                        form_end() se contente de fermer la balise. #}
+                        {{ form_end(formulaire) }}
+
+                    </div>
+                    {# ── FIN PANNEAU DROIT ── #}
+
+                </div>
+                {# ── FIN ROW ── #}
+            </div>
+            {# ── FIN INSCRIPTION CARD ── #}
+        </div>
+        {# ── FIN CONTAINER ── #}
+    </section>
+
+{% endblock %}
+
+{% block javascripts %}
+    {# On réutilise le même script que la page d'inscription :
+    il gère la prévisualisation de la photo en temps réel.
+    Quand l'utilisateur sélectionne une photo, l'aperçu est mis à jour
+    immédiatement sans avoir à soumettre le formulaire.
+    Le script écoute l'événement 'change' sur l'input file (id="fichierPhoto")
+    et met à jour la balise <img id="photoPreview">. #}
+    <script src="{{ asset('js/pages/modifier-profil.js') }}"></script>
+{% endblock %}

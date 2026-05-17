@@ -1,0 +1,345 @@
+/* ═══════════════════════════════════════════════════════════
+   BIG SHOT Learning Center — legal.css
+═══════════════════════════════════════════════════════════ */
+
+html { scroll-behavior: smooth; }
+
+/* ─── BANDEAU INTRO (3 cards sous le hero) ── */
+.legal-intro-band {
+    background: var(--navy-dark);
+    padding: 1.8rem 0;
+    border-bottom: 3px solid var(--gold);
+}
+
+/* Chaque mini-card du bandeau intro */
+.legal-intro-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: white;
+    transition: background 0.2s;
+}
+
+.legal-intro-card:hover {
+    background: rgba(245,185,42,0.1);
+    border-color: rgba(245,185,42,0.3);
+}
+
+.legal-intro-card i {
+    font-size: 1.6rem;
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.legal-intro-card strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.legal-intro-card span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+}
+
+/* ─── NAVIGATION INTERNE ─────────────────── */
+.legal-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #EEF1F8;
+}
+
+.legal-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--off-white);
+    border: 1px solid #E8EDF5;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--navy);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.legal-nav-link:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+/* Date de mise à jour alignée à droite */
+.legal-nav-date {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--gray-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ─── BLOCS PRINCIPAUX ───────────────────── */
+.legal-block {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.2rem;
+    border: 1px solid #EEF1F8;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    font-size: 14.5px;
+    color: var(--gray-text);
+    line-height: 1.8;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    scroll-margin-top: 100px;
+}
+
+/* Effet hover discret sur chaque bloc */
+.legal-block:hover {
+    box-shadow: 0 8px 32px rgba(30,58,123,0.08);
+}
+
+/* Highlight gold quand la section est active (via JS IntersectionObserver) */
+.legal-active {
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 8px 32px rgba(245,185,42,0.1);
+}
+
+/* ─── EN-TÊTE DE BLOC (numéro + titre) ───── */
+.legal-block-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid #EEF1F8;
+}
+
+/* Grand numéro décoratif (01, 02, 03) */
+.legal-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: 0.25;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.legal-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--navy-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legal-title i { color: var(--gold-dark); }
+
+/* Texte d'introduction de chaque section */
+.legal-intro-text {
+    color: var(--gray-text);
+    font-size: 14.5px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* ─── INFO-BOX (cadre structuré avec titre) ─ */
+.legal-info-box {
+    background: var(--off-white);
+    border: 1px solid #E8EDF5;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+}
+
+.legal-info-box-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legal-info-box-title i { color: var(--gold-dark); }
+
+/* ─── LISTES ─────────────────────────────── */
+.legal-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.legal-list li {
+    padding: 7px 0;
+    border-bottom: 1px solid #F0F3FA;
+    display: flex;
+    gap: 10px;
+    font-size: 13.5px;
+}
+
+.legal-list li:last-child { border-bottom: none; }
+
+/* Libellé en gras à gauche dans les listes clé/valeur */
+.legal-list-label {
+    font-weight: 700;
+    color: var(--navy-dark);
+    min-width: 130px;
+    flex-shrink: 0;
+}
+
+/* ─── RULE CARDS (CGV) ───────────────────── */
+/* Mini-card pour chaque règle des CGV */
+.legal-rule-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--off-white);
+    border: 1px solid #E8EDF5;
+    border-radius: 12px;
+    padding: 1.1rem 1.3rem;
+    height: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.legal-rule-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(245,185,42,0.1);
+}
+
+.legal-rule-card > i {
+    font-size: 1.3rem;
+    color: var(--gold-dark);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.legal-rule-card strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--navy-dark);
+    margin-bottom: 4px;
+}
+
+.legal-rule-card p {
+    font-size: 13px;
+    color: var(--gray-text);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ─── BANDEAU D'ACCEPTATION (CGV) ────────── */
+.legal-accept-banner {
+    background: linear-gradient(135deg, rgba(30,58,123,0.06), rgba(245,185,42,0.08));
+    border: 1px solid rgba(245,185,42,0.3);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 1rem 1.4rem;
+    font-size: 13.5px;
+    color: var(--navy-dark);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.7;
+}
+
+.legal-accept-banner i {
+    color: var(--gold-dark);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ─── DROITS RGPD (grille de pills) ─────── */
+.legal-rights-box {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    border-radius: 12px;
+    padding: 1.4rem;
+    color: white;
+    height: 100%;
+}
+
+.legal-rights-box a {
+    color: var(--gold-light) !important;
+    font-weight: 600;
+}
+
+.legal-rights-box a:hover {
+    color: var(--gold) !important;
+}
+
+.legal-rights-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Grille 3x2 pour les 6 droits RGPD */
+.legal-rights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.legal-right-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.legal-right-item:hover {
+    background: rgba(245,185,42,0.15);
+    border-color: rgba(245,185,42,0.3);
+}
+
+.legal-right-item i { color: var(--gold); }
+
+/* ─── LIENS ──────────────────────────────── */
+.legal-block a {
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.legal-block a:hover { color: var(--gold-dark); }

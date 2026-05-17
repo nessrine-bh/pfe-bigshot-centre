@@ -1,0 +1,231 @@
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}Messages — Administration{% endblock %}
+{% block page_title %}Messages{% endblock %}
+
+{% block contenu %}
+
+<div class="admin-page-header mb-4">
+    <h1>Messages reçus</h1>
+    <div class="d-flex gap-2 mt-2">
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon red" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-envelope-fill"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;">{{ messages|length }}</div>
+                <div class="admin-stat-label">Total</div>
+            </div>
+        </div>
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon green" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-envelope-open-fill"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;" id="stat-lus">{{ totalLus }}</div>
+                <div class="admin-stat-label">Lus</div>
+            </div>
+        </div>
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon gold" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-envelope-fill"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;" id="stat-non-lus">{{ totalNonLus }}</div>
+                <div class="admin-stat-label">Non lus</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <span class="admin-card-title">
+            <i class="bi bi-envelope-fill me-2" style="color:var(--gold);"></i>
+            Liste des messages
+        </span>
+    </div>
+    <div class="admin-card-body p-0" style="font-size:14px;">
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                    <tr style="background:var(--off-white); border-bottom:2px solid #E8EDF5;">
+                        <th style="padding:12px 16px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gray-text); font-weight:700;">#</th>
+                        <th style="padding:12px 16px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gray-text); font-weight:700;">Envoyé le</th>
+                        <th style="padding:12px 16px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gray-text); font-weight:700;">Identité</th>
+                        <th style="padding:12px 16px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gray-text); font-weight:700;">Sujet</th>
+                        <th style="padding:12px 16px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gray-text); font-weight:700;">Message</th>
+                        <th style="padding:12px 16px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gray-text); font-weight:700;">Statut</th>
+                        <th style="padding:12px 16px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gray-text); font-weight:700;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for message in messages %}
+                    <tr style="border-bottom:1px solid #F0F4FA; transition:background 0.15s;"
+                        onmouseover="this.style.background='#F8FAFF'"
+                        onmouseout="this.style.background='transparent'">
+
+                        <td style="padding:12px 16px; color:var(--gray-text);">{{ message.id }}</td>
+
+                        <td style="padding:12px 16px; color:var(--gray-text); font-size:13px; white-space:nowrap;">
+                            {{ message.createdAt|date('d/m/Y') }}
+                            <div style="font-size:11px;">{{ message.createdAt|date('H:i') }}</div>
+                        </td>
+
+                        <td style="padding:12px 16px;">
+                            <div style="font-weight:600; color:var(--navy-dark);">{{ message.prenom }} {{ message.nom|upper }}</div>
+                            <div style="font-size:12px; color:var(--gray-text);">{{ message.email }}</div>
+                            {% if message.telephone %}
+                                <div style="font-size:12px; color:var(--gray-text);">
+                                    <i class="bi bi-telephone me-1"></i>{{ message.telephone }}
+                                </div>
+                            {% endif %}
+                        </td>
+
+                        <td style="padding:12px 16px;">
+                            <span style="font-weight:500; color:var(--navy-dark);">{{ message.sujet }}</span>
+                            {% if message.entreprise %}
+                                <div style="font-size:12px; color:var(--gray-text);">{{ message.entreprise }}</div>
+                            {% endif %}
+                        </td>
+
+                        <td style="padding:12px 16px; color:var(--gray-text); font-size:13px; max-width:250px;">
+                            {{ message.message|slice(0, 80) }}{% if message.message|length > 80 %}…{% endif %}
+                        </td>
+
+                        <td style="padding:12px 16px;" class="badge-statut">
+                            {% if message.estLu %}
+                                <span class="badge" style="background:rgba(34,197,94,0.1); color:#16a34a; font-size:11px;">
+                                    <i class="bi bi-envelope-open-fill me-1"></i>Lu
+                                </span>
+                            {% else %}
+                                <span class="badge" style="background:rgba(245,185,42,0.12); color:var(--gold-dark); font-size:11px;">
+                                    <i class="bi bi-envelope-fill me-1"></i>Non lu
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td style="padding:12px 16px;">
+                            <div class="d-flex gap-2">
+                                <a href="{{ path('admin_message_details', {id: message.id}) }}"
+                                class="btn-card" style="padding:5px 12px; font-size:12px; background:var(--navy);"
+                                title="Voir le message">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                {% if message.estLu %}
+                                    <button type="button"
+                                            class="btn-card btn-toggle-lu"
+                                            data-id="{{ message.id }}"
+                                            data-lu="1"
+                                            style="padding:5px 12px; font-size:12px; background:#f59e0b;"
+                                            title="Marquer comme non lu">
+                                        <i class="bi bi-envelope-fill"></i>
+                                    </button>
+                                {% else %}
+                                    <button type="button"
+                                            class="btn-card btn-toggle-lu"
+                                            data-id="{{ message.id }}"
+                                            data-lu="0"
+                                            style="padding:5px 12px; font-size:12px; background:#16a34a;"
+                                            title="Marquer comme lu">
+                                        <i class="bi bi-envelope-open-fill"></i>
+                                    </button>
+                                {% endif %}
+                                <button type="button"
+                                        class="btn-card btn-supprimer-message"
+                                        data-id="{{ message.id }}"
+                                        style="padding:5px 12px; font-size:12px; background:#dc2626;"
+                                        title="Supprimer">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7" style="padding:40px; text-align:center; color:var(--gray-text);">
+                            <i class="bi bi-inbox" style="font-size:2rem; display:block; margin-bottom:8px; opacity:.4;"></i>
+                            Aucun message reçu pour le moment.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+            <div style="padding:8px 16px; border-top:1px solid rgba(0,0,0,0.07); display:flex; align-items:center; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--gray-text);">
+                <span style="font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Légende :</span>
+                <span style="display:flex; align-items:center; gap:4px;">
+                    <i class="bi bi-envelope-open-fill" style="color:#16a34a; font-size:13px;"></i> Lu
+                </span>
+                <span style="display:flex; align-items:center; gap:4px;">
+                    <i class="bi bi-envelope-fill" style="color:var(--gold-dark); font-size:13px;"></i> Non lu
+                </span>
+                <span style="width:1px; height:14px; background:rgba(0,0,0,0.1); display:inline-block;"></span>
+                <span style="display:flex; align-items:center; gap:4px;">
+                    <i class="bi bi-envelope-open-fill" style="color:#16a34a; font-size:13px;"></i> Marquer comme lu
+                </span>
+                <span style="display:flex; align-items:center; gap:4px;">
+                    <i class="bi bi-envelope-fill" style="color:#f59e0b; font-size:13px;"></i> Marquer comme non lu
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    document.querySelectorAll('.btn-toggle-lu').forEach(btn => {
+        btn.addEventListener('click', async function () {
+            const id  = this.dataset.id;
+            const row = this.closest('tr');
+
+            try {
+                const reponse = await fetch(`/admin/message/${id}/toggle-lu`, {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                });
+                const json = await reponse.json();
+
+                if (json.success) {
+                    const estLu = json.estLu;
+
+                    // ── Mettre à jour le badge statut ──
+                    const badgeCell = row.querySelector('.badge-statut');
+                    badgeCell.innerHTML = estLu
+                        ? '<span class="badge" style="background:rgba(34,197,94,0.1); color:#16a34a; font-size:11px;"><i class="bi bi-envelope-open-fill me-1"></i>Lu</span>'
+                        : '<span class="badge" style="background:rgba(245,185,42,0.12); color:var(--gold-dark); font-size:11px;"><i class="bi bi-envelope-fill me-1"></i>Non lu</span>';
+
+                    // ── Mettre à jour le bouton ──
+                    this.dataset.lu  = estLu ? '1' : '0';
+                    this.style.background = estLu ? '#f59e0b' : '#16a34a';
+                    this.title       = estLu ? 'Marquer comme non lu' : 'Marquer comme lu';
+                    this.innerHTML   = estLu
+                        ? '<i class="bi bi-envelope-fill"></i>'
+                        : '<i class="bi bi-envelope-open-fill"></i>';
+
+                    // ── Mettre à jour les stats ──
+                    const totalLus    = document.getElementById('stat-lus');
+                    const totalNonLus = document.getElementById('stat-non-lus');
+                    if (estLu) {
+                        totalLus.textContent    = parseInt(totalLus.textContent) + 1;
+                        totalNonLus.textContent = Math.max(0, parseInt(totalNonLus.textContent) - 1);
+                    } else {
+                        totalLus.textContent    = Math.max(0, parseInt(totalLus.textContent) - 1);
+                        totalNonLus.textContent = parseInt(totalNonLus.textContent) + 1;
+                    }
+                }
+            } catch {
+                console.error('Erreur lors du toggle lu.');
+            }
+        });
+    });
+
+});
+</script>
+{% endblock %}

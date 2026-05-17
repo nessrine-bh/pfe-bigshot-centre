@@ -1,0 +1,220 @@
+{# templates/admin/profil-admin.html.twig #}
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}
+    Mon profil
+{% endblock %}
+{% block page_title %}
+    Mon profil
+{% endblock %}
+
+{% block contenu %}
+
+    {% set niveauxEtudes = {
+        'sans_diplome' : 'Sans diplôme',
+        'primaire'     : 'Primaire',
+        'college'      : 'Collège',
+        'lycee'        : 'Lycée',
+        'bac'          : 'Bac',
+        'bac2'         : 'Bac +2 (BTS, DUT, ...)',
+        'bac3'         : 'Bac +3 (Licence)',
+        'bac5'         : 'Bac +5 (Master, Ingénieur, ...)',
+        'master'       : 'Master',
+        'doctorat'     : 'Doctorat',
+        'autre'        : 'Autre',
+    } %}
+
+    {# En-tête avec nom et avatar #}
+    <div class="admin-profil-header">
+        	<div class="admin-profil-avatar-lg">
+            	{% if profil.photoProfil %}
+					<img src="{{ asset('uploads/photos/' ~ profil.photoProfil) }}"
+						alt="Photo de profil"
+						style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                {% else %}
+                    {{ profil.prenom|first|upper }}{{ profil.nom|first|upper }}
+                {% endif %}
+            </div>
+            <div class="admin-profil-info">
+                <h2>{{ profil.civilite }} {{ profil.prenom }} {{ profil.nom }}</h2>
+                <p>{{ app.user.email }}</p>
+            </div>
+	</div>
+
+	{# Détails du profil #}
+	<div class="admin-card mb-3">
+		<div class="admin-card-header">
+			<span class="admin-card-title">Informations personnelles</span>
+		</div>
+		<div class="admin-card-body">
+
+			<div class="admin-profil-row">
+				<i class="bi bi-telephone"></i>
+				<span class="profil-label">Téléphone</span>
+				<span class="profil-value">{{ profil.telephone ?? '—' }}</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-calendar"></i>
+				<span class="profil-label">Date de naissance</span>
+				<span class="profil-value">
+					{{ profil.dateNaissance ? profil.dateNaissance|date('d/m/Y') : '—' }}
+				</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-geo-alt"></i>
+				<span class="profil-label">Ville</span>
+				<span class="profil-value">{{ profil.ville ?? '—' }}</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-mortarboard"></i>
+				<span class="profil-label">Niveau d'études</span>
+				<span class="profil-value">
+					{{ profil.niveauEtudes ? niveauxEtudes[profil.niveauEtudes] ?? profil.niveauEtudes : '—' }}
+				</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-briefcase"></i>
+				<span class="profil-label">Profession</span>
+				<span class="profil-value">{{ profil.profession ?? '—' }}</span>
+			</div>
+
+			<div class="admin-profil-row">
+				<i class="bi bi-building"></i>
+				<span class="profil-label">Entreprise</span>
+				<span class="profil-value">{{ profil.entreprise ?? '—' }}</span>
+			</div>
+		</div>
+		<div class="px-3 pb-3">
+			<a href="{{ path('admin_profil_completer') }}" class="btn-primary-custom btn-primary-custom--gold">
+				<i class="bi bi-pencil me-1"></i> Modifier
+			</a>
+		</div>
+	</div>
+
+	{# ── Bloc mot de passe ── #}
+	<div class="admin-card mb-3">
+		<div class="admin-card-header">
+			<span class="admin-card-title">Modifier le mot de passe</span>
+		</div>
+		<div class="admin-card-body">
+			<form id="form-mot-de-passe" novalidate>
+				<div class="row g-3 mb-3">
+					<div class="col-md-4">
+						<label class="form-label" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--gray-text);">Mot de passe actuel</label>
+						<div class="input-group">
+							<input type="text" class="form-control" id="motDePasseActuel" name="motDePasseActuel" placeholder="••••••••" 
+								autocomplete="new-password" data-ms-editor="false" style="font-family: 'password'; -webkit-text-security: disc;">
+							<button type="button" class="btn btn-outline-secondary" onclick="toggleMdp('motDePasseActuel', this)">
+								<i class="bi bi-eye"></i>
+							</button>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<label class="form-label" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--gray-text);">Nouveau mot de passe</label>
+						<div class="input-group">
+							<input type="text" class="form-control" id="nouveauMotDePasse" name="nouveauMotDePasse" placeholder="••••••••" 
+								autocomplete="new-password" data-ms-editor="false" style="font-family: 'password'; -webkit-text-security: disc;">
+							<button type="button" class="btn btn-outline-secondary" onclick="toggleMdp('nouveauMotDePasse', this)">
+								<i class="bi bi-eye"></i>
+							</button>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<label class="form-label" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--gray-text);">Confirmation</label>
+						<div class="input-group">
+							<input type="text" class="form-control" id="confirmation" name="confirmation" placeholder="••••••••" 
+								autocomplete="new-password" data-ms-editor="false" style="font-family: 'password'; -webkit-text-security: disc;">
+							<button type="button" class="btn btn-outline-secondary" onclick="toggleMdp('confirmation', this)">
+								<i class="bi bi-eye"></i>
+							</button>
+						</div>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-3 pt-3" style="border-top:1px solid rgba(0,0,0,.08);">
+					<button type="submit" class="btn-primary-custom btn-primary-custom--gold">
+						<i class="bi bi-lock me-1"></i> Modifier le mot de passe
+					</button>
+					<button type="button" id="btn-annuler-mdp" class="btn-cancel-custom">
+						<i class="bi bi-arrow-counterclockwise me-1"></i> Annuler
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+
+function toggleMdp(id, btn) {
+    const input = document.getElementById(id);
+    const icon  = btn.querySelector('i');
+    if (input.style.webkitTextSecurity === 'disc') {
+        input.style.webkitTextSecurity = 'none';
+        input.style.fontFamily         = 'inherit';
+        icon.className                 = 'bi bi-eye-slash';
+    } else {
+        input.style.webkitTextSecurity = 'disc';
+        input.style.fontFamily         = 'password';
+        icon.className                 = 'bi bi-eye';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    function afficherMessage(texte, type = 'success') {
+        const bandeau = document.getElementById('notif-bandeau');
+        bandeau.style.background = type === 'success' ? '#16a34a' : '#dc2626';
+        bandeau.style.color      = '#fff';
+        bandeau.innerHTML        = '<i class="bi bi-' + (type === 'success' ? 'check-circle' : 'x-circle') + ' me-2"></i>' + texte;
+        bandeau.style.display    = 'block';
+        setTimeout(() => { bandeau.style.display = 'none'; }, 3500);
+    }
+
+    // ── Annuler — vide les champs ──
+    document.getElementById('btn-annuler-mdp').addEventListener('click', () => {
+        document.getElementById('motDePasseActuel').value  = '';
+        document.getElementById('nouveauMotDePasse').value = '';
+        document.getElementById('confirmation').value      = '';
+    });
+
+    // ── Soumission ──
+    document.getElementById('form-mot-de-passe').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const donnees = {
+            motDePasseActuel:  document.getElementById('motDePasseActuel').value,
+            nouveauMotDePasse: document.getElementById('nouveauMotDePasse').value,
+            confirmation:      document.getElementById('confirmation').value,
+        };
+
+        try {
+            const reponse = await fetch('{{ path('admin_modifier_mot_de_passe') }}', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(donnees),
+            });
+            const json = await reponse.json();
+
+            if (json.success) {
+                document.getElementById('motDePasseActuel').value  = '';
+                document.getElementById('nouveauMotDePasse').value = '';
+                document.getElementById('confirmation').value      = '';
+                afficherMessage('Mot de passe modifié avec succès.', 'success');
+            } else {
+                afficherMessage(json.message, 'error');
+            }
+        } catch {
+            afficherMessage('Erreur réseau.', 'error');
+        }
+    });
+	
+});
+</script>
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}Formateurs — Administration{% endblock %}
+{% block page_title %}Formateurs{% endblock %}
+
+{% block contenu %}
+
+<div class="admin-page-header mb-4">
+    <h1>Formateurs enregistrés</h1>
+    <div class="d-flex gap-2 mt-2">
+        <div class="admin-stat-card py-2 px-3" style="gap:10px;">
+            <div class="admin-stat-icon navy" style="width:36px; height:36px; font-size:16px;">
+                <i class="bi bi-person-video3"></i>
+            </div>
+            <div>
+                <div class="admin-stat-num" style="font-size:1.3rem;">{{ totalFormateurs }}</div>
+                <div class="admin-stat-label">Total</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <span class="admin-card-title">
+            <i class="bi bi-person-video3 me-2" style="color:var(--gold);"></i>
+            Liste des formateurs
+        </span>
+    </div>
+    <div class="admin-card-body p-0">
+
+        <div style="overflow-x:auto;">
+            <table class="table table-hover mb-0" style="font-size:14px;">
+                <thead style="background:var(--off-white);">
+                    <tr>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">#</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Identité</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Email</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Téléphone</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Spécialité</th>
+                        <th style="padding:12px 16px; color:var(--gray-text); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for formateur in formateurs %}
+                        <tr>
+                            <td style="padding:12px 16px; color:var(--gray-text);">{{ formateur.id }}</td>
+
+                            <td style="padding:12px 16px;">
+                                <div style="font-weight:600; color:var(--navy-dark);">
+                                    {{ formateur.prenom }} {{ formateur.nom|upper }}
+                                </div>
+                            </td>
+
+                            <td style="padding:12px 16px;">
+                                <div style="font-weight:600; color:var(--navy-dark);">{{ formateur.email }}</div>
+                            </td>
+
+                            <td style="padding:12px 16px; color:var(--gray-text);">
+                                {{ formateur.telephone ?? '—' }}
+                            </td>
+
+                            <td style="padding:12px 16px;">
+                                <span class="badge" style="background:rgba(30,58,123,0.1); color:var(--navy); font-size:11px;">
+                                    <i class="bi bi-mortarboard-fill me-1"></i>{{ formateur.specialite }}
+                                </span>
+                            </td>
+
+                            <td style="padding:12px 16px;">
+                                <div class="d-flex gap-2">
+                                    <a href="{{ path('admin_formateurs_details',{id: formateur.id})}}"
+                                       class="btn-card" style="padding:5px 12px; font-size:12px; background:var(--gold-dark);">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button type="button"
+                                        class="btn-card btn-ouvrir-modal-supprimer"
+                                        data-id="{{ formateur.id }}"
+                                        data-nom="{{ formateur.prenom }} {{ formateur.nom|upper }}"
+                                        data-token="{{ csrf_token('supprimer' ~ formateur.id) }}"
+                                        data-url="{{ path('admin_formateurs_supprimer', {id: formateur.id}) }}"
+                                        style="padding:5px 12px; font-size:12px; background:#dc2626; border:none; cursor:pointer;">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" style="padding:40px; text-align:center; color:var(--gray-text);">
+                                <i class="bi bi-inbox" style="font-size:2rem; display:block; margin-bottom:8px; opacity:.4;"></i>
+                                Aucun formateur enregistré pour le moment.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{# ── Modale confirmation suppression ── #}
+<div class="modal fade" id="modal-supprimer" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius:12px; border:none; box-shadow:0 8px 32px rgba(0,0,0,.15);">
+            <div class="modal-header" style="border-bottom:1px solid rgba(0,0,0,.08);">
+                <h5 class="modal-title fw-semibold">Supprimer le formateur</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="font-size:14px; color:#374151; line-height:1.6;">
+                Êtes-vous sûr de vouloir <strong>supprimer définitivement</strong>
+                <strong id="modal-nom-formateur"></strong> ?<br>
+                Cette action est irréversible.
+            </div>
+            <div class="modal-footer" style="border-top:1px solid rgba(0,0,0,.08);">
+                <button type="button" class="btn-cancel-custom" data-bs-dismiss="modal">Annuler</button>
+                <form id="form-supprimer-modal" method="POST" style="margin:0;">
+                    <input type="hidden" id="modal-csrf-token" name="_token" value="">
+                    <button type="submit" class="btn-danger-custom">
+                        <i class="bi bi-trash me-1"></i> Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const modalEl  = document.getElementById('modal-supprimer');
+    const modal    = new bootstrap.Modal(modalEl);
+    const nomEl    = document.getElementById('modal-nom-formateur');
+    const tokenEl  = document.getElementById('modal-csrf-token');
+    const formEl   = document.getElementById('form-supprimer-modal');
+
+    document.querySelectorAll('.btn-ouvrir-modal-supprimer').forEach(btn => {
+        btn.addEventListener('click', () => {
+            nomEl.textContent    = btn.dataset.nom;
+            tokenEl.value        = btn.dataset.token;
+            formEl.action        = btn.dataset.url;
+            modal.show();
+        });
+    });
+});
+</script>
+{% endblock %}

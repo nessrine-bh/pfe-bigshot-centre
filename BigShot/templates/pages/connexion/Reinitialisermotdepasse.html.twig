@@ -1,0 +1,208 @@
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Nouveau mot de passe — Big Shot Learning Center
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/pages/connexion.css') }}">
+    <style>
+        .reinit-icon {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, rgba(245,185,42,0.15), rgba(245,185,42,0.05));
+            border: 2px solid rgba(245,185,42,0.3); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem; font-size: 2rem; color: var(--gold);
+        }
+        /* Indicateur de force du mot de passe */
+        .strength-bar {
+            height: 4px; border-radius: 2px;
+            background: rgba(0,0,0,0.08); margin-top: 8px; overflow: hidden;
+        }
+        .strength-fill {
+            height: 100%; border-radius: 2px;
+            width: 0%; transition: width 0.3s ease, background 0.3s ease;
+        }
+        .strength-label {
+            font-size: 11.5px; font-weight: 600; margin-top: 5px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        /* Checklist des règles */
+        .pwd-rules { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+        .pwd-rules li {
+            font-size: 12.5px; color: var(--gray-text);
+            display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
+            transition: color 0.2s;
+        }
+        .pwd-rules li i { font-size: 14px; }
+        .pwd-rules li.ok { color: #16a34a; }
+        .pwd-rules li.fail { color: #dc2626; }
+
+        .flash-error-list {
+            background: #fef2f2; border: 1px solid #fecaca;
+            border-left: 4px solid #dc2626; border-radius: 10px;
+            padding: 12px 16px; margin-bottom: 1.2rem;
+        }
+        .flash-error-list ul { margin: 0; padding: 0 0 0 1rem; }
+        .flash-error-list li { font-size: 13px; color: #991b1b; margin-bottom: 3px; }
+        .flash-error-list .flash-title {
+            font-weight: 700; font-size: 13px; color: #991b1b;
+            display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Espace membre</div>
+                <h1 class="page-hero-title">Nouveau <span style="color:var(--gold)">mot de passe</span></h1>
+                <p class="page-hero-desc">Choisissez un nouveau mot de passe sécurisé pour votre compte.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE -->
+    <section class="connexion-section">
+        <div class="container">
+            <div class="connexion-card reveal" style="max-width:560px; margin:0 auto;">
+                <div class="connexion-form-panel" style="border-radius:inherit;">
+
+                    <div class="text-center mb-4">
+                        <div class="reinit-icon">
+                            <i class="bi bi-key-fill"></i>
+                        </div>
+                        <h3 class="connexion-form-title mb-1">Choisir un nouveau mot de passe</h3>
+                        <p class="connexion-form-subtitle">Votre nouveau mot de passe doit respecter les critères ci-dessous.</p>
+                    </div>
+
+                    {% if erreurs is not empty %}
+                        <div class="flash-error-list">
+                            <div class="flash-title">
+                                <i class="bi bi-exclamation-circle-fill"></i>
+                                Veuillez corriger les erreurs suivantes :
+                            </div>
+                            <ul>
+                                {% for err in erreurs %}
+                                    <li>{{ err }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" novalidate id="form-reinit">
+                        <input type="hidden" name="token" value="{{ token }}">
+
+                        <div class="row g-3">
+
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    <label for="password" class="form-label-custom">Nouveau mot de passe</label>
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        class="form-input-custom"
+                                        placeholder="Choisissez un mot de passe fort"
+                                        autocomplete="new-password"
+                                        required>
+                                    {# Barre de force #}
+                                    <div class="strength-bar mt-2">
+                                        <div class="strength-fill" id="strength-fill"></div>
+                                    </div>
+                                    <div class="strength-label" id="strength-label" style="color:#9ca3af;">—</div>
+                                    <ul class="pwd-rules" id="pwd-rules">
+                                        <li id="rule-length"><i class="bi bi-circle"></i> Au moins 8 caractères</li>
+                                        <li id="rule-upper"><i class="bi bi-circle"></i> Au moins une majuscule</li>
+                                        <li id="rule-number"><i class="bi bi-circle"></i> Au moins un chiffre</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    <label for="password_confirm" class="form-label-custom">Confirmer le mot de passe</label>
+                                    <input
+                                        type="password"
+                                        id="password_confirm"
+                                        name="password_confirm"
+                                        class="form-input-custom"
+                                        placeholder="Répétez le mot de passe"
+                                        autocomplete="new-password"
+                                        required>
+                                    <div id="match-label" style="font-size:12px; margin-top:6px; display:none;"></div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="btn-gold btn-connexion">
+                                    <i class="bi bi-check2-circle"></i> Enregistrer le nouveau mot de passe
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    // ── Indicateur de force du mot de passe ──────────────────
+    const input       = document.getElementById('password');
+    const confirm     = document.getElementById('password_confirm');
+    const fill        = document.getElementById('strength-fill');
+    const label       = document.getElementById('strength-label');
+    const matchLabel  = document.getElementById('match-label');
+
+    const ruleLength = document.getElementById('rule-length');
+    const ruleUpper  = document.getElementById('rule-upper');
+    const ruleNumber = document.getElementById('rule-number');
+
+    function setRule(el, ok) {
+        el.className = ok ? 'ok' : '';
+        el.querySelector('i').className = ok ? 'bi bi-check-circle-fill' : 'bi bi-circle';
+    }
+
+    input.addEventListener('input', () => {
+        const v = input.value;
+        const okLength = v.length >= 8;
+        const okUpper  = /[A-Z]/.test(v);
+        const okNumber = /[0-9]/.test(v);
+
+        setRule(ruleLength, okLength);
+        setRule(ruleUpper,  okUpper);
+        setRule(ruleNumber, okNumber);
+
+        const score = [okLength, okUpper, okNumber].filter(Boolean).length;
+        const configs = [
+            { width: '0%',    color: '#e5e7eb', text: '—',          textColor: '#9ca3af' },
+            { width: '33%',   color: '#dc2626', text: 'Faible',     textColor: '#dc2626' },
+            { width: '66%',   color: '#f59e0b', text: 'Moyen',      textColor: '#d97706' },
+            { width: '100%',  color: '#16a34a', text: 'Fort ✓',     textColor: '#16a34a' },
+        ];
+        const cfg = configs[score];
+        fill.style.width      = cfg.width;
+        fill.style.background = cfg.color;
+        label.textContent     = cfg.text;
+        label.style.color     = cfg.textColor;
+    });
+
+    confirm.addEventListener('input', () => {
+        const match = input.value === confirm.value && confirm.value.length > 0;
+        matchLabel.style.display = confirm.value.length > 0 ? 'block' : 'none';
+        matchLabel.style.color   = match ? '#16a34a' : '#dc2626';
+        matchLabel.style.fontWeight = '600';
+        matchLabel.textContent   = match ? '✓ Les mots de passe correspondent' : '✗ Les mots de passe ne correspondent pas';
+    });
+</script>
+{% endblock %}

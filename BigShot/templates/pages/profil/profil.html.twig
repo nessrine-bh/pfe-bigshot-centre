@@ -1,0 +1,333 @@
+{# =============================================================
+templates/pages/profil/profil.html.twig
+...
+============================================================= #}
+
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Mon Profil — Big Shot Learning Center
+{% endblock %}
+
+{% block body %}
+
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Espace membre</div>
+                <h1 class="page-hero-title">Mon <span style="color:var(--gold)">Profil</span></h1>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+
+        {% for message in app.flashes('succes') %}
+            <div class="container mb-3">
+                <div class="alert alert-success d-flex align-items-center" style="border-radius:12px;">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    {{ message }}
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+
+                {# ── COLONNE GAUCHE (4/12) ── #}
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm text-center p-4" style="border-radius:16px;">
+
+                        {% if profil.photoProfil %}
+                            <img src="{{ asset('uploads/photos/' ~ profil.photoProfil) }}"
+                                class="rounded-circle mx-auto mb-3"
+                                alt="Photo de profil"
+                                style="width:100px; height:100px; object-fit:cover;">
+                        {% else %}
+                            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
+                                style="width:100px; height:100px; background:var(--navy); color:var(--gold); font-size:2.5rem;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                        {% endif %}
+
+                        <h5 class="fw-bold mb-2">{{ profil.civilite }} {{ profil.prenom }} {{ profil.nom }}</h5>
+
+                        <p class="text-muted small mb-1">
+                            <i class="bi bi-envelope-fill me-1" style="color:var(--gold)"></i>
+                            <strong>Email :</strong> {{ utilisateur.email }}
+                        </p>
+
+                        {% if profil.profession %}
+                            <p class="text-muted small mb-0">
+                                <i class="bi bi-briefcase-fill me-1" style="color:var(--gold)"></i>
+                                <strong>Profession :</strong> {{ profil.profession }}
+                            </p>
+                        {% endif %}
+
+                        <div class="mt-2 d-flex flex-wrap gap-1 justify-content-center">
+                            {% for role in app.user.roles %}
+                                {% if role == 'ROLE_ADMIN' %}
+                                    <span class="badge" style="background:#FEE2E2; color:#991B1B; font-size:12px;">
+                                        <i class="bi bi-shield-lock-fill me-1"></i> Administrateur
+                                    </span>
+                                {% elseif role == 'ROLE_RESPONSABLE_FORMATION' %}
+                                    <span class="badge" style="background:#FEF3C7; color:#92400E; font-size:12px;">
+                                        <i class="bi bi-journal-bookmark-fill me-1"></i> Responsable formation
+                                    </span>
+                                {% elseif role == 'ROLE_APPRENANT' %}
+                                    <span class="badge" style="background:#DCFCE7; color:#15803D; font-size:12px;">
+                                        <i class="bi bi-mortarboard-fill me-1"></i> Apprenant
+                                    </span>
+                                {% elseif role == 'ROLE_USER' %}
+                                    <span class="badge" style="background:#DBEAFE; color:#1D4ED8; font-size:12px;">
+                                        <i class="bi bi-person-check-fill me-1"></i> Membre
+                                    </span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                    {# ── FIN .card ── #}
+                </div>
+                {# ── FIN COLONNE GAUCHE ── #}
+
+                {# ── COLONNE DROITE (8/12) ── #}
+                <div class="col-lg-8 d-flex flex-column gap-4">
+                    <div class="card border-0 shadow-sm p-4" style="border-radius:16px;">
+
+                        <h5 class="fw-bold mb-4" style="color:var(--navy)">
+                            <i class="bi bi-person-lines-fill me-2" style="color:var(--gold)"></i>
+                            Informations personnelles
+                        </h5>
+
+                        {% set niveauxEtudes = {
+                            'sans_diplome' : 'Sans diplôme',
+                            'primaire'     : 'Primaire',
+                            'college'      : 'Collège',
+                            'lycee'        : 'Lycée',
+                            'bac'          : 'Bac',
+                            'bac2'         : 'Bac +2 (BTS, DUT, ...)',
+                            'bac3'         : 'Bac +3 (Licence)',
+                            'bac5'         : 'Bac +5 (Master, Ingénieur, ...)',
+                            'master'       : 'Master',
+                            'doctorat'     : 'Doctorat',
+                            'autre'        : 'Autre'
+                        } %}
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="text-muted small">Prénom</label>
+                                <p class="fw-semibold mb-0">{{ profil.prenom ?? '—' }}</p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted small">Nom</label>
+                                <p class="fw-semibold mb-0">{{ profil.nom ?? '—' }}</p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted small">Email</label>
+                                <p class="fw-semibold mb-0">{{ utilisateur.email }}</p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted small">Téléphone</label>
+                                <p class="fw-semibold mb-0">{{ profil.telephone ?? '—' }}</p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted small">Date de naissance</label>
+                                <p class="fw-semibold mb-0">
+                                    {{ profil.dateNaissance ? profil.dateNaissance|date('d/m/Y') : '—' }}
+                                </p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted small">Ville</label>
+                                <p class="fw-semibold mb-0">{{ profil.ville ?? '—' }}</p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted small">Niveau d'études</label>
+                                <p class="fw-semibold mb-0">
+                                    {{ profil.niveauEtudes ? niveauxEtudes[profil.niveauEtudes] ?? profil.niveauEtudes : '—' }}
+                                </p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted small">Entreprise</label>
+                                <p class="fw-semibold mb-0">{{ profil.entreprise ?? '—' }}</p>
+                            </div>
+
+                        </div>
+                        {# ── FIN GRILLE DES CHAMPS ── #}
+
+                        <div class="mt-4">
+                            <a href="{{ path('app_profil_modifier') }}"
+                                class="btn-primary-custom btn-primary-custom--gold">
+                                <i class="bi bi-pencil-fill me-1"></i> Modifier mon profil
+                            </a>
+                        </div>
+
+                    </div>
+                    {# ── FIN .card ── #}
+
+                    {# ── Card mot de passe ── #}
+                    <div class="card border-0 shadow-sm p-4" style="border-radius:16px;">
+
+                        <h5 class="fw-bold mb-4" style="color:var(--navy)">
+                            <i class="bi bi-lock-fill me-2" style="color:var(--gold)"></i>
+                            Modifier le mot de passe
+                        </h5>
+
+                        <form id="form-mot-de-passe" novalidate>
+                            <div class="row g-3 mb-3">
+
+                                <div class="col-md-4">
+                                    <label class="text-muted small d-block mb-1">Mot de passe actuel</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="motDePasseActuel"
+                                            name="motDePasseActuel" placeholder="••••••••"
+                                            autocomplete="new-password"
+                                            style="font-family:'password'; -webkit-text-security:disc;">
+                                        <button type="button" class="btn btn-outline-secondary"
+                                                onclick="toggleMdp('motDePasseActuel', this)">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="text-muted small d-block mb-1">Nouveau mot de passe</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="nouveauMotDePasse"
+                                            name="nouveauMotDePasse" placeholder="••••••••"
+                                            autocomplete="new-password"
+                                            style="font-family:'password'; -webkit-text-security:disc;">
+                                        <button type="button" class="btn btn-outline-secondary"
+                                                onclick="toggleMdp('nouveauMotDePasse', this)">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="text-muted small d-block mb-1">Confirmation</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="confirmation"
+                                            name="confirmation" placeholder="••••••••"
+                                            autocomplete="new-password"
+                                            style="font-family:'password'; -webkit-text-security:disc;">
+                                        <button type="button" class="btn btn-outline-secondary"
+                                                onclick="toggleMdp('confirmation', this)">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn-primary-custom btn-primary-custom--gold me-2">
+                                    <i class="bi bi-lock me-1"></i> Modifier le mot de passe
+                                </button>
+                                <button type="button" id="btn-annuler-mdp" class="btn-cancel-custom">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Annuler
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                    {# ── FIN card mot de passe ── #}
+                    
+                </div>
+                {# ── FIN COLONNE DROITE ── #}
+
+            </div>
+            {# ── FIN ROW ── #}
+
+        </div>
+        {# ── FIN CONTAINER ── #}
+
+    </section>
+
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+
+function toggleMdp(id, btn) {
+    const input = document.getElementById(id);
+    const icon  = btn.querySelector('i');
+    if (input.style.webkitTextSecurity === 'disc') {
+        input.style.webkitTextSecurity = 'none';
+        input.style.fontFamily         = 'inherit';
+        icon.className                 = 'bi bi-eye-slash';
+    } else {
+        input.style.webkitTextSecurity = 'disc';
+        input.style.fontFamily         = 'password';
+        icon.className                 = 'bi bi-eye';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const feedback = document.getElementById('mdp-feedback');
+
+    function viderChamps() {
+        ['motDePasseActuel', 'nouveauMotDePasse', 'confirmation'].forEach(id => {
+            const el = document.getElementById(id);
+            el.value                    = '';
+            el.style.webkitTextSecurity = 'disc';
+            el.style.fontFamily         = 'password';
+            el.closest('.input-group').querySelector('i').className = 'bi bi-eye';
+        });
+    }
+
+    document.getElementById('btn-annuler-mdp').addEventListener('click', viderChamps);
+
+    document.getElementById('form-mot-de-passe').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const donnees = {
+            motDePasseActuel:  document.getElementById('motDePasseActuel').value.trim(),
+            nouveauMotDePasse: document.getElementById('nouveauMotDePasse').value,
+            confirmation:      document.getElementById('confirmation').value,
+        };
+
+        // Validation côté client rapide
+        if (!donnees.motDePasseActuel || !donnees.nouveauMotDePasse || !donnees.confirmation) {
+            afficherMessage('Veuillez remplir tous les champs.', 'error');
+            return;
+        }
+        if (donnees.nouveauMotDePasse !== donnees.confirmation) {
+            afficherMessage('Le nouveau mot de passe et la confirmation ne correspondent pas.', 'error');
+            return;
+        }
+
+        try {
+            const reponse = await fetch('{{ path('app_profil_modifier_mot_de_passe') }}', {
+                method:  'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body:    JSON.stringify(donnees),
+            });
+            const json = await reponse.json();
+
+            if (json.success) {
+                viderChamps();
+                afficherMessage('Mot de passe modifié avec succès.', 'success');
+            } else {
+                afficherMessage(json.message ?? 'Une erreur est survenue.', 'error');
+            }
+        } catch {
+            afficherMessage('Erreur réseau, veuillez réessayer.', 'error');
+        }
+    });
+
+});
+</script>
+{% endblock %}

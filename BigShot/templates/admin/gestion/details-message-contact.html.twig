@@ -1,0 +1,70 @@
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}Message de {{ message.prenom }} {{ message.nom }} — Administration{% endblock %}
+{% block page_title %}Détails du message{% endblock %}
+
+{% block contenu %}
+
+<div class="mb-3">
+    <a href="{{ path('admin_messages') }}" class="btn-cancel-custom">
+        <i class="bi bi-arrow-left me-1"></i> Retour aux messages
+    </a>
+</div>
+
+<div class="admin-form-card">
+    <div class="admin-form-body">
+
+        <div class="admin-form-divider">Expéditeur</div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Nom</label>
+                <p class="fw-semibold mb-0">{{ message.prenom }} {{ message.nom|upper }}</p>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Email</label>
+                <p class="fw-semibold mb-0">{{ message.email }}</p>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Téléphone</label>
+                <p class="fw-semibold mb-0">{{ message.telephone ?? '—' }}</p>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Entreprise</label>
+                <p class="fw-semibold mb-0">{{ message.entreprise ?? '—' }}</p>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Envoyé le</label>
+                <p class="fw-semibold mb-0">{{ message.createdAt|date('d/m/Y à H:i') }}</p>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Statut</label>
+                <p class="fw-semibold mb-0">
+                    {% if message.estLu %}
+                        <span class="badge" style="background:rgba(34,197,94,0.1); color:#16a34a;">
+                            <i class="bi bi-envelope-open-fill me-1"></i>Lu
+                        </span>
+                    {% else %}
+                        <span class="badge" style="background:rgba(245,185,42,0.12); color:var(--gold-dark);">
+                            <i class="bi bi-envelope-fill me-1"></i>Non lu
+                        </span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="admin-form-divider">Message</div>
+        <div class="mb-3">
+            <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Sujet</label>
+            <p class="fw-semibold mb-0">{{ message.sujet }}</p>
+        </div>
+        <div>
+            <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Contenu</label>
+            <div style="background:var(--off-white); border-radius:10px; padding:1.2rem; font-size:14px; line-height:1.7; color:var(--text-dark);">
+                {{ message.message|nl2br }}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

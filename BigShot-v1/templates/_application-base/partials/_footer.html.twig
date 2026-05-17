@@ -1,0 +1,106 @@
+{# =============================================================
+templates/partials/_footer.html.twig
+
+Pied de page commun à toutes les pages publiques.
+Inclus automatiquement via base.html.twig :
+{% include 'partials/_footer.html.twig' %}
+
+Structure : 4 colonnes Bootstrap
+1. Logo + description + réseaux sociaux
+2. Liens de navigation
+3. Liens espace membre
+4. Coordonnées et localisation
+============================================================= #}
+
+<footer>
+    <div class="container">
+
+        {# Ligne Bootstrap : g-5 = grand espacement entre les colonnes #}
+        <div class="row g-5">
+
+            {# ── COLONNE 1 : Identité de l'organisme ─────────────
+            col-lg-4 = occupe 4/12 sur grand écran, pleine largeur en dessous #}
+            <div class="col-lg-4">
+                <img src="{{ asset('assets/logo.png') }}" alt="Big Shot Training Center" class="footer-logo">
+                <p class="footer-desc mt-3">
+                     Centre de formation professionnelle agréé par l'Etat. Enregistré auprès du CNFCPP sous le numéro N°: 8117222 .
+          Nous accompagnons les individus et les entreprises tunisiennes vers l'excellence.
+                </p>
+
+                {# Icônes cliquables vers les réseaux sociaux.
+                target="_blank" ouvre le lien dans un nouvel onglet. #}
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/" target="_blank" class="social-btn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="https://www.facebook.com/BIGSHOT.GABES" target="_blank" class="social-btn">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="https://www.instagram.com/big.shot.center" target="_blank" class="social-btn">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/" target="_blank" class="social-btn">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            {# ── COLONNE 2 : Navigation principale ───────────────
+            col-6 = demi-largeur sur mobile (deux colonnes côte à côte)
+            col-lg-2 = 2/12 sur grand écran #}
+            <div class="col-6 col-lg-2">
+                <h6>Navigation</h6>
+                {# path() génère l'URL à partir du nom de route Symfony #}
+                <a href="{{ path('app_home') }}">Accueil</a>
+                <a href="{{ path('app_formations') }}">Formations</a>
+                <a href="{{ path('app_a_propos') }}">À propos</a>
+                <a href="{{ path('app_contact') }}">Contact</a>
+            </div>
+
+            {# ── COLONNE 3 : Espace membre ───────────────────────
+            Même logique responsive que la colonne 2 #}
+            <div class="col-6 col-lg-2">
+                <h6>Espace</h6>
+                <a href="{{ path('app_connexion') }}">Connexion</a>
+                <a href="{{ path('app_inscription') }}">Inscription candidat</a>
+            </div>
+
+            {# ── COLONNE 4 : Coordonnées ─────────────────────────
+            col-lg-4 = occupe 4/12 sur grand écran #}
+            <div class="col-lg-4">
+                <h6>Contact & Localisation</h6>
+                <div style="font-size:13.5px; line-height:2;">
+                    <div><i class="bi bi-geo-alt me-2" style="color:var(--gold)"></i>Av. Ibnou Kholdoun,Cité Ezzouhour Mtorech, Gabès 6000, Tunisie</div>
+                    <div><i class="bi bi-telephone me-2" style="color:var(--gold)"></i>+216 99 890 413</div>
+                    <div><i class="bi bi-envelope me-2" style="color:var(--gold)"></i>centre.big.shot@gmail.com</div>
+                    <div><i class="bi bi-clock me-2" style="color:var(--gold)"></i>Lun–Ven : 8h–17h</div>
+                </div>
+            </div>
+
+        </div>
+        {# ── FIN ROW ── #}
+
+        {# Ligne de séparation horizontale avant le bas de page #}
+        <hr class="footer-divider">
+
+        {# ── BAS DE PAGE : copyright + liens légaux ──────────
+        Deux éléments alignés en flex : copyright à gauche, liens à droite #}
+        <div class="footer-bottom">
+            <div>
+                {# Petite astuce JS : affiche l'année courante automatiquement
+                sans avoir à la mettre à jour chaque année manuellement #}
+                © <script>document.write(new Date().getFullYear());</script>
+                Big Shot Learning Center · Tous droits réservés
+            </div>
+
+            {# Liens légaux : les ancres (#mentions, #cgv...) permettent de
+            naviguer directement vers une section de la page légale #}
+            <div style="display:flex; gap:20px;">
+                <a href="{{ path('app_donnees_legales') }}#mentions">Mentions légales</a>
+                <a href="{{ path('app_donnees_legales') }}#cgv">CGV</a>
+                <a href="{{ path('app_donnees_legales') }}#confidentialite">Confidentialité</a>
+            </div>
+        </div>
+
+    </div>
+</footer>

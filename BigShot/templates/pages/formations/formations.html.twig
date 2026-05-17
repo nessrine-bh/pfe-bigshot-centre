@@ -1,0 +1,330 @@
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Formations — Big Shot Learning Center
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/pages/formations.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Nos programmes</div>
+                <h1 class="page-hero-title">Toutes nos <span style="color:var(--gold)">formations</span></h1>
+                <p class="page-hero-desc">48 modules certifiants, adaptés aux besoins des professionnels tunisiens. Présentiel, distanciel ou hybride.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTRES -->
+    <section class="filtres-section">
+        <div class="container">
+            <div class="filtres-bar reveal">
+                <div class="filtres-cats" id="filterCats">
+                    <button class="filtre-btn active" data-cat="all">Toutes</button>
+                    <button class="filtre-btn" data-cat="management">Management</button>
+                    <button class="filtre-btn" data-cat="digital">Digital</button>
+                    <button class="filtre-btn" data-cat="bureautique">Bureautique</button>
+                    <button class="filtre-btn" data-cat="finance">Finance</button>
+                    <button class="filtre-btn" data-cat="rh">Ressources Humaines</button>
+                    <button class="filtre-btn" data-cat="langues">Langues</button>
+                </div>
+                <div class="filtres-right">
+                    <select class="filtre-select" id="filterModalite">
+                        <option value="all">Toutes modalités</option>
+                        <option value="presentiel">Présentiel</option>
+                        <option value="distanciel">Distanciel</option>
+                        <option value="hybride">Hybride</option>
+                    </select>
+                    <div class="formations-count" id="formationsCount">12 formations</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRILLE FORMATIONS -->
+    <section class="py-section" style="background:var(--off-white)">
+        <div class="container">
+            <div class="row g-4" id="formationsGrid">
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="management" data-modalite="hybride">
+                    <div class="formation-card card-gold">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Management</span>
+                            <div class="card-title">Leadership & Management d'équipe</div>
+                            <p class="card-desc">Développez vos compétences de leader, motivez vos équipes et pilotez la performance avec impact.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 35h</span>
+                                <span><i class="bi bi-calendar3"></i> 5 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Hybride</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>1 490</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="digital" data-modalite="presentiel">
+                    <div class="formation-card card-blue">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Digital</span>
+                            <div class="card-title">Marketing Digital & Stratégie Web</div>
+                            <p class="card-desc">SEO, réseaux sociaux, campagnes ads — maîtrisez tous les leviers du marketing digital moderne.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 42h</span>
+                                <span><i class="bi bi-calendar3"></i> 6 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Présentiel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>1 750</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="bureautique" data-modalite="distanciel">
+                    <div class="formation-card card-light">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Bureautique</span>
+                            <div class="card-title">Excel Avancé & Power BI</div>
+                            <p class="card-desc">Automatisez, analysez et visualisez vos données avec les outils les plus demandés en entreprise.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 21h</span>
+                                <span><i class="bi bi-calendar3"></i> 3 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Distanciel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>890</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="rh" data-modalite="presentiel">
+                    <div class="formation-card card-gold">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Ressources Humaines</span>
+                            <div class="card-title">Gestion des Ressources Humaines</div>
+                            <p class="card-desc">Recrutement, GPEC, paie, droit du travail tunisien — maîtrisez toutes les facettes des RH.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 28h</span>
+                                <span><i class="bi bi-calendar3"></i> 4 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Présentiel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>1 200</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="finance" data-modalite="hybride">
+                    <div class="formation-card card-blue">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Finance</span>
+                            <div class="card-title">Finance d'entreprise & Contrôle de gestion</div>
+                            <p class="card-desc">Budgets, tableaux de bord, analyse financière — prenez les bonnes décisions grâce aux chiffres.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 35h</span>
+                                <span><i class="bi bi-calendar3"></i> 5 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Hybride</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>1 490</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="langues" data-modalite="presentiel">
+                    <div class="formation-card card-light">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Langues</span>
+                            <div class="card-title">Anglais Professionnel — Niveau B2</div>
+                            <p class="card-desc">Réunions, emails, négociations — développez un anglais professionnel opérationnel et fluide.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 60h</span>
+                                <span><i class="bi bi-calendar3"></i> 2 mois</span>
+                                <span><i class="bi bi-geo-alt"></i> Présentiel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>980</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="management" data-modalite="distanciel">
+                    <div class="formation-card card-light">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Management</span>
+                            <div class="card-title">Gestion de projet — Méthodes Agile</div>
+                            <p class="card-desc">Scrum, Kanban, gestion des risques — pilotez vos projets avec les méthodes les plus efficaces.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 21h</span>
+                                <span><i class="bi bi-calendar3"></i> 3 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Distanciel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>990</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="digital" data-modalite="hybride">
+                    <div class="formation-card card-gold">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Digital</span>
+                            <div class="card-title">Création de site web — WordPress & SEO</div>
+                            <p class="card-desc">Créez, personnalisez et référencez votre site sans coder. Idéal pour les PME et entrepreneurs tunisiens.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 28h</span>
+                                <span><i class="bi bi-calendar3"></i> 4 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Hybride</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>1 100</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="finance" data-modalite="presentiel">
+                    <div class="formation-card card-blue">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Finance</span>
+                            <div class="card-title">Comptabilité & Fiscalité Tunisienne</div>
+                            <p class="card-desc">Maîtrisez le plan comptable tunisien, la TVA, l'IS et les obligations déclaratives spécifiques à la Tunisie.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 35h</span>
+                                <span><i class="bi bi-calendar3"></i> 5 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Présentiel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>1 350</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="rh" data-modalite="hybride">
+                    <div class="formation-card card-light">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Ressources Humaines</span>
+                            <div class="card-title">Recrutement & Marque Employeur</div>
+                            <p class="card-desc">Attirez les meilleurs talents en Tunisie grâce à une stratégie de recrutement moderne et une marque employeur forte.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 14h</span>
+                                <span><i class="bi bi-calendar3"></i> 2 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Hybride</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>750</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="langues" data-modalite="distanciel">
+                    <div class="formation-card card-gold">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Langues</span>
+                            <div class="card-title">Français des Affaires — Communication Pro</div>
+                            <p class="card-desc">Rapports, présentations, prise de parole — renforcez votre aisance en français professionnel écrit et oral.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 42h</span>
+                                <span><i class="bi bi-calendar3"></i> 6 semaines</span>
+                                <span><i class="bi bi-geo-alt"></i> Distanciel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>850</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" data-cat="bureautique" data-modalite="presentiel">
+                    <div class="formation-card card-blue">
+                        <div class="card-header-band"></div>
+                        <div class="card-body-custom">
+                            <span class="card-tag">Bureautique</span>
+                            <div class="card-title">Pack Office Complet — Word, Excel, PowerPoint</div>
+                            <p class="card-desc">Maîtrisez les outils bureautiques essentiels pour gagner en efficacité au quotidien dans votre entreprise.</p>
+                            <div class="card-meta">
+                                <span><i class="bi bi-clock"></i> 21h</span>
+                                <span><i class="bi bi-calendar3"></i> 3 jours</span>
+                                <span><i class="bi bi-geo-alt"></i> Présentiel</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-custom">
+                            <div class="card-price"><span>690</span> TND</div>
+                            <a href="#" class="btn-card">Découvrir <i class="bi bi-arrow-right card-arrow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NO RESULTS -->
+            <div id="noResults" class="no-results" style="display:none">
+                <i class="bi bi-search"></i>
+                <p>Aucune formation ne correspond à vos filtres.</p>
+                <button class="btn-gold" onclick="resetFilters()">Réinitialiser les filtres</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+        <div class="container position-relative" style="z-index:2">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7 reveal">
+                    <h2>Besoin d'une formation <span style="color:var(--navy-dark);text-decoration:underline;text-underline-offset:6px">sur mesure</span> ?</h2>
+                    <p class="mt-2">Nous concevons des programmes adaptés aux besoins spécifiques de votre entreprise. Contactez-nous pour un devis gratuit.</p>
+                </div>
+                <div class="col-lg-5 text-lg-end reveal">
+                    <div class="d-flex gap-3 justify-content-lg-end flex-wrap">
+                        <a href="{{ path('app_contact') }}" class="btn-navy"><i class="bi bi-telephone"></i> Demander un devis</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/pages/formations.js') }}"></script>
+{% endblock %}

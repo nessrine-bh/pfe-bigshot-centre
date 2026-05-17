@@ -1,0 +1,412 @@
+{# =============================================================
+templates/pages/donnees-legales.html.twig
+
+Page regroupant les 3 documents légaux obligatoires :
+1. Mentions légales  (#mentions)
+2. Conditions Générales de Vente (#cgv)
+3. Politique de confidentialité  (#confidentialite)
+
+Les ancres (#mentions, #cgv...) permettent de naviguer
+directement vers une section depuis n'importe quelle page.
+============================================================= #}
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Mentions légales — Big Shot Learning Center
+{% endblock %}
+
+{% block stylesheets %}
+    {# parent() inclut les styles de base.html.twig avant d'ajouter le nôtre #}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/pages/legal.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    {# ── BANDEAU HERO ────────────────────────────────────────────
+    Section visuelle commune à toutes les pages du site.
+    Les classes page-hero-* sont définies dans main.css.
+    ──────────────────────────────────────────────────────────── #}
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Informations légales</div>
+                <h1 class="page-hero-title">Données <span style="color:var(--gold)">légales</span></h1>
+                <p class="page-hero-desc">
+                    Mentions légales, conditions de vente et politique de confidentialité du centre Big Shot Training Center.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    {# ── BANDEAU INTRO : résumé rapide en 3 cartes ───────────────
+    Donne une vue d'ensemble visuelle avant le contenu détaillé.
+    justify-content-center : centre les 3 colonnes horizontalement.
+    ──────────────────────────────────────────────────────────── #}
+    <div class="legal-intro-band">
+        <div class="container">
+            <div class="row g-3 justify-content-center">
+
+                <div class="col-md-4">
+                    <div class="legal-intro-card">
+                        <i class="bi bi-info-circle-fill"></i>
+                        <div>
+                            <strong>Mentions légales</strong>
+                            <span>Éditeur & hébergement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="legal-intro-card">
+                        <i class="bi bi-file-earmark-text-fill"></i>
+                        <div>
+                            <strong>Conditions de vente</strong>
+                            <span>Inscriptions & remboursements</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="legal-intro-card">
+                        <i class="bi bi-shield-lock-fill"></i>
+                        <div>
+                            <strong>Confidentialité</strong>
+                            <span>RGPD & vos droits</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {# ── NAVIGATION INTERNE PAR ANCRES ───────────────────────────
+    Les href="#mentions", "#cgv", "#confidentialite" font défiler
+    la page jusqu'à la section correspondante (id HTML).
+    La date est générée dynamiquement par Twig avec "now"|date().
+    ──────────────────────────────────────────────────────────── #}
+    <div class="container">
+        <nav class="legal-nav">
+            <a href="#mentions" class="legal-nav-link">
+                <i class="bi bi-info-circle"></i> Mentions légales
+            </a>
+            <a href="#cgv" class="legal-nav-link">
+                <i class="bi bi-file-text"></i> CGV
+            </a>
+            <a href="#confidentialite" class="legal-nav-link">
+                <i class="bi bi-shield-lock"></i> Confidentialité
+            </a>
+            {# "now"|date("d/m/Y") : filtre Twig qui formate la date du jour #}
+            <span class="legal-nav-date">
+                <i class="bi bi-calendar3"></i> Mise à jour : {{ "now"|date("d/m/Y") }}
+            </span>
+        </nav>
+    </div>
+
+    {# ── CONTENU PRINCIPAL ───────────────────────────────────────
+    py-5 = padding vertical Bootstrap (haut + bas).
+    d-flex flex-column gap-4 : les 3 sections sont empilées
+    verticalement avec un espace de 4 unités entre elles.
+    ──────────────────────────────────────────────────────────── #}
+    <div class="container py-5">
+        <div class="d-flex flex-column gap-4">
+
+            {# ════════════════════════════════════════
+            SECTION 1 — MENTIONS LÉGALES
+            id="mentions" : cible de l'ancre #mentions
+            La classe "reveal" déclenche une animation
+            au scroll (définie dans main.js)
+            ════════════════════════════════════════ #}
+            <section id="mentions" class="legal-block reveal">
+
+                <div class="legal-block-header">
+                    <span class="legal-number">01</span>
+                    <h2 class="legal-title">
+                        <i class="bi bi-info-circle"></i> Mentions légales
+                    </h2>
+                </div>
+
+                <p class="legal-intro-text">
+                    Le site <strong>Big Shot Training Center</strong> est édité par un organisme de formation professionnelle
+                    proposant des programmes de développement des compétences en présentiel et à distance.
+                </p>
+
+                {# Deux colonnes : éditeur à gauche, hébergeur à droite.
+                g-4 = espacement de 4 unités entre les deux colonnes. #}
+                <div class="row mt-4 g-4">
+
+                    <div class="col-md-6">
+                        <div class="legal-info-box">
+                            <div class="legal-info-box-title">
+                                <i class="bi bi-building"></i> Éditeur du site
+                            </div>
+                            <ul class="legal-list">
+                                <li>
+                                    <span class="legal-list-label">Raison sociale</span>
+                                    <span>Big Shot Training Center</span>
+                                </li>
+                                <li>
+                                    <span class="legal-list-label">Statut</span>
+                                    <span>Organisme de formation professionnelle</span>
+                                </li>
+                                <li>
+                                    <span class="legal-list-label">N° de formation</span>
+                                    <span>À compléter</span>
+                                </li>
+                                <li>
+                                    <span class="legal-list-label">Email</span>
+                                    <span><a href="mailto:centre.big.shot@gmail.com">centre.big.shot@gmail.com</a></span>
+                                </li>
+                                <li>
+                                    <span class="legal-list-label">Adresse</span>
+                                    <span>À compléter</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="legal-info-box">
+                            <div class="legal-info-box-title">
+                                <i class="bi bi-server"></i> Hébergement
+                            </div>
+                            <ul class="legal-list">
+                                <li>
+                                    <span class="legal-list-label">Hébergeur</span>
+                                    <span>À compléter</span>
+                                </li>
+                                <li>
+                                    <span class="legal-list-label">Localisation</span>
+                                    <span>Tunisie</span>
+                                </li>
+                                <li>
+                                    <span class="legal-list-label">Sécurité</span>
+                                    <span>HTTPS, firewall, monitoring continu</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            {# ════════════════════════════════════════
+            SECTION 2 — CONDITIONS GÉNÉRALES DE VENTE
+            id="cgv" : cible de l'ancre #cgv
+            ════════════════════════════════════════ #}
+            <section id="cgv" class="legal-block reveal">
+
+                <div class="legal-block-header">
+                    <span class="legal-number">02</span>
+                    <h2 class="legal-title">
+                        <i class="bi bi-file-text"></i> Conditions Générales de Vente
+                    </h2>
+                </div>
+
+                <p class="legal-intro-text">
+                    Les présentes conditions s'appliquent à toute inscription à une formation proposée par Big Shot Training Center,
+                    qu'elle soit dispensée en présentiel ou en ligne.
+                </p>
+
+                {# Grille de règles : chaque condition dans sa propre mini-card.
+                col-md-6 : deux cards par ligne sur grand écran. #}
+                <div class="row g-3 mt-2">
+
+                    <div class="col-md-6">
+                        <div class="legal-rule-card">
+                            <i class="bi bi-pencil-square"></i>
+                            <div>
+                                <strong>Inscription</strong>
+                                <p>Toute inscription est définitive après validation du dossier et réception du règlement.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="legal-rule-card">
+                            <i class="bi bi-credit-card"></i>
+                            <div>
+                                <strong>Paiement</strong>
+                                <p>Le règlement s'effectue en totalité avant le début de la formation, sauf convention contraire.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="legal-rule-card">
+                            <i class="bi bi-bank"></i>
+                            <div>
+                                <strong>Financement</strong>
+                                <p>Les formations peuvent être prises en charge par votre organisme financeur. Contactez-nous pour plus d'informations.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="legal-rule-card">
+                            <i class="bi bi-x-circle"></i>
+                            <div>
+                                <strong>Annulation stagiaire</strong>
+                                <p>Toute annulation notifiée plus de 14 jours avant le début est remboursée intégralement. 
+                                En deçà, des frais peuvent s'appliquer.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="legal-rule-card">
+                            <i class="bi bi-calendar-x"></i>
+                            <div>
+                                <strong>Annulation organisme</strong>
+                                <p>Big Shot Training Center se réserve le droit d'annuler une session en cas de force majeure. 
+                                Les stagiaires seront remboursés ou repositionnés.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="legal-rule-card">
+                            <i class="bi bi-award"></i>
+                            <div>
+                                <strong>Attestation</strong>
+                                <p>Une attestation de fin de formation est délivrée à chaque participant ayant suivi l'intégralité du programme.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                {# Bandeau d'acceptation : met en valeur l'engagement contractuel
+                En acceptant l'inscription, l'utilisateur accepte ces CGV. #}
+                <div class="legal-accept-banner mt-4">
+                    <i class="bi bi-check-circle-fill"></i>
+                    En finalisant son inscription, le stagiaire reconnaît avoir pris connaissance 
+                    et accepté l'ensemble des présentes conditions générales de vente.
+                </div>
+
+            </section>
+
+            {# ════════════════════════════════════════
+            SECTION 3 — POLITIQUE DE CONFIDENTIALITÉ
+            id="confidentialite" : cible de l'ancre #confidentialite
+            RGPD = Règlement Général sur la Protection des Données
+            ════════════════════════════════════════ #}
+            <section id="confidentialite" class="legal-block reveal">
+
+                <div class="legal-block-header">
+                    <span class="legal-number">03</span>
+                    <h2 class="legal-title">
+                        <i class="bi bi-shield-lock"></i> Politique de confidentialité
+                    </h2>
+                </div>
+
+                <p class="legal-intro-text">
+                    Big Shot Training Center accorde une importance particulière à la protection de vos données personnelles
+                    et s'engage à les traiter dans le strict respect du RGPD.
+                </p>
+
+                <div class="row g-4 mt-1">
+
+                    {# Colonne gauche : données collectées et leur usage #}
+                    <div class="col-md-6">
+                        <div class="legal-info-box">
+                            <div class="legal-info-box-title">
+                                <i class="bi bi-database"></i> Données collectées
+                            </div>
+                            <ul class="legal-list">
+                                <li><span>Nom, prénom, adresse email, téléphone</span></li>
+                                <li><span>Entreprise, poste, niveau d'études</span></li>
+                                <li><span>Progression, résultats, attestations</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-info-box mt-3">
+                            <div class="legal-info-box-title">
+                                <i class="bi bi-gear"></i> Utilisation
+                            </div>
+                            <ul class="legal-list">
+                                <li><span>Gestion des inscriptions et suivi pédagogique</span></li>
+                                <li><span>Communications liées à vos formations</span></li>
+                                <li><span>Établissement des attestations</span></li>
+                                <li><span>Aucune vente ni transmission à des tiers</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    {# Colonne droite : droits RGPD de l'utilisateur.
+                    Tout utilisateur a le droit de consulter, corriger
+                    ou supprimer ses données personnelles. #}
+                    <div class="col-md-6">
+                        <div class="legal-rights-box">
+                            <div class="legal-rights-title">
+                                <i class="bi bi-person-check-fill"></i> Vos droits RGPD
+                            </div>
+                            <div class="legal-rights-grid">
+                                <div class="legal-right-item">
+                                    <i class="bi bi-eye"></i> Accès
+                                </div>
+                                <div class="legal-right-item">
+                                    <i class="bi bi-pencil"></i> Rectification
+                                </div>
+                                <div class="legal-right-item">
+                                    <i class="bi bi-trash"></i> Suppression
+                                </div>
+                                <div class="legal-right-item">
+                                    <i class="bi bi-download"></i> Portabilité
+                                </div>
+                                <div class="legal-right-item">
+                                    <i class="bi bi-slash-circle"></i> Opposition
+                                </div>
+                                <div class="legal-right-item">
+                                    <i class="bi bi-pause-circle"></i> Limitation
+                                </div>
+                            </div>
+                            <p class="mt-3" style="font-size:13px; color:var(--gray-text); line-height:1.7;">
+                                Pour exercer ces droits, contactez-nous à
+                                <a href="mailto:centre.big.shot@gmail.com">centre.big.shot@gmail.com</a>.
+                                Nous nous engageons à répondre dans un délai de 30 jours.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // On sélectionne les 3 sections légales par leur id HTML
+        const sections = document.querySelectorAll('#mentions, #cgv, #confidentialite');
+
+        // IntersectionObserver : API native du navigateur qui surveille
+        // quand un élément entre ou sort de la zone visible (viewport).
+        // C'est plus performant qu'écouter l'événement "scroll" manuellement.
+        const observateur = new IntersectionObserver((entrees) => {
+            entrees.forEach(entree => {
+                if (entree.isIntersecting) {
+                    // On retire la classe active de toutes les sections...
+                    sections.forEach(s => s.classList.remove('legal-active'));
+                    // ...puis on l'ajoute uniquement à celle visible à l'écran
+                    entree.target.classList.add('legal-active');
+                }
+            });
+            }, {
+            // threshold: 0.5 = la section doit être visible à 50% pour se déclencher
+            threshold: 0.5,
+            // rootMargin réduit la zone de détection en bas de 30%
+            // pour éviter que deux sections soient "actives" en même temps
+            rootMargin: '0px 0px -30% 0px'
+        });
+
+        // On demande à l'observateur de surveiller chaque section
+        sections.forEach(section => observateur.observe(section));
+    </script>
+{% endblock %}

@@ -1,0 +1,256 @@
+{% extends '_application-base/base.html.twig' %}
+
+{% block title %}
+    Contact — Big Shot Learning Center
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/pages/contact.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container position-relative" style="z-index:2">
+            <div class="page-hero-content reveal">
+                <div class="section-eyebrow" style="color:var(--gold)">Parlons-nous</div>
+                <h1 class="page-hero-title">Contactez <span style="color:var(--gold)">Big Shot</span></h1>
+                <p class="page-hero-desc">Une question sur nos formations ? Besoin d'un devis pour votre entreprise ? Notre équipe vous répond sous 24h.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT MAIN -->
+    <section class="py-section">
+        <div class="container">
+            <div class="row g-5">
+
+                <!-- INFOS -->
+                <div class="col-lg-4 reveal">
+                    <div class="contact-info-block">
+                        <h3 class="contact-info-title">Nos coordonnées</h3>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                            <div>
+                                <div class="contact-info-label">Adresse</div>
+                                <div class="contact-info-val">Av. Habib Bourguiba<br>Les Berges du Lac, Tunis 1053</div>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+                            <div>
+                                <div class="contact-info-label">Téléphone</div>
+                                <div class="contact-info-val">+216 71 234 567</div>
+                                <div class="contact-info-val">+216 55 678 910 (WhatsApp)</div>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+                            <div>
+                                <div class="contact-info-label">Email</div>
+                                <div class="contact-info-val">contact@bigshot-learning.tn</div>
+                                <div class="contact-info-val">inscription@bigshot-learning.tn</div>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="bi bi-clock-fill"></i></div>
+                            <div>
+                                <div class="contact-info-label">Horaires d'accueil</div>
+                                <div class="contact-info-val">Lun – Ven : 8h00 – 17h00</div>
+                                <div class="contact-info-val">Sam : 9h00 – 13h00</div>
+                            </div>
+                        </div>
+                        <div class="contact-socials">
+                            <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="social-btn"><i class="bi bi-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORMULAIRE -->
+                <div class="col-lg-8 reveal">
+                    <div class="contact-form-card">
+                        <h3 class="contact-form-title">Envoyez-nous un message</h3>
+                        <p class="contact-form-subtitle">Nous vous répondons dans un délai de 24 heures ouvrées.</p>
+
+                        <div id="form-success" class="form-success-msg" style="display:none">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Votre message a bien été envoyé ! Nous vous répondrons très bientôt.</span>
+                        </div>
+
+                        <form id="contactForm" novalidate>
+
+                            {{ form_start(form, {
+                                'attr': { 'id': 'contactForm', 'novalidate': 'novalidate' }
+                            }) }}
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group-custom">
+                                            <label class="form-label-custom">Prénom <span class="required">*</span></label>
+                                            {{ form_widget(form.prenom, {'attr': {'class': 'form-input-custom', 'placeholder': 'Mohamed'}}) }}
+                                            {% if form.prenom.vars.errors|length %}
+                                                <div class="form-error visible">{{ form_errors(form.prenom) }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group-custom">
+                                            <label class="form-label-custom">Nom <span class="required">*</span></label>
+                                            {{ form_widget(form.nom, {'attr': {'class': 'form-input-custom', 'placeholder': 'Ben Ali'}}) }}
+                                            {% if form.nom.vars.errors|length %}
+                                                <div class="form-error visible">{{ form_errors(form.nom) }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group-custom">
+                                            <label class="form-label-custom">Email <span class="required">*</span></label>
+                                            {{ form_widget(form.email, {'attr': {'class': 'form-input-custom', 'placeholder': 'm.benali@exemple.tn'}}) }}
+                                            {% if form.email.vars.errors|length %}
+                                                <div class="form-error visible">{{ form_errors(form.email) }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group-custom">
+                                            <label class="form-label-custom">Téléphone</label>
+                                            {{ form_widget(form.telephone, {'attr': {'class': 'form-input-custom', 'placeholder': '+216 XX XXX XXX'}}) }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group-custom">
+                                            <label class="form-label-custom">Société / Organisation</label>
+                                            {{ form_widget(form.entreprise, {'attr': {'class': 'form-input-custom', 'placeholder': 'Votre entreprise'}}) }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group-custom">
+                                            <label class="form-label-custom">Sujet <span class="required">*</span></label>
+                                            {{ form_widget(form.sujet, {'attr': {'class': 'form-input-custom'}}) }}
+                                            {% if form.sujet.vars.errors|length %}
+                                                <div class="form-error visible">{{ form_errors(form.sujet) }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-group-custom">
+                                            <label class="form-label-custom">Message <span class="required">*</span></label>
+                                            {{ form_widget(form.message, {'attr': {'class': 'form-input-custom', 'rows': '5', 'placeholder': 'Décrivez votre demande…'}}) }}
+                                            {% if form.message.vars.errors|length %}
+                                                <div class="form-error visible">{{ form_errors(form.message) }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button type="submit" class="btn-gold w-100 justify-content-center" id="submitBtn">
+                                            <i class="bi bi-send"></i> Envoyer le message
+                                        </button>
+                                    </div>
+
+                                </div>
+
+                            {{ form_end(form) }}
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-wrap reveal">
+                <div class="map-header">
+                    <i class="bi bi-pin-map-fill"></i>
+                    <span>Av. Habib Bourguiba, Les Berges du Lac, Tunis 1053</span>
+                </div>
+                <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=10.1800%2C36.8200%2C10.2600%2C36.8700&layer=mapnik&marker=36.8448%2C10.2132"
+					class="map-iframe"
+					allowfullscreen
+					loading="lazy"
+					title="Localisation Big Shot Learning Center">
+            	</iframe>
+        	</div>
+    	</div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-section">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <div class="section-eyebrow justify-content-center">Questions fréquentes</div>
+                <h2 class="section-title">Avant de <span>nous écrire</span></h2>
+            </div>
+            <div class="row g-3 justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion faq-accordion" id="faqAccordion">
+                        <div class="faq-item reveal">
+                            <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                Comment financer ma formation via FONAPRAM ?
+                                <i class="bi bi-chevron-down faq-icon"></i>
+                            </button>
+                            <div id="faq1" class="collapse" data-bs-parent="#faqAccordion">
+                                <div class="faq-body">
+                                    Notre équipe vous accompagne dans toutes les démarches de financement. Contactez-nous avec votre statut (salarié, indépendant, demandeur d'emploi) et nous vous guiderons vers le dispositif adapté : FONAPRAM, FORCO ou financement personnel échelonné.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item reveal">
+                            <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Proposez-vous des formations en intra-entreprise ?
+                                <i class="bi bi-chevron-down faq-icon"></i>
+                            </button>
+                            <div id="faq2" class="collapse" data-bs-parent="#faqAccordion">
+                                <div class="faq-body">
+                                    Oui, nous proposons des formations sur mesure directement dans vos locaux ou dans les nôtres, adaptées aux besoins spécifiques de votre équipe. Contactez-nous pour un devis personnalisé.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item reveal">
+                            <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Puis-je suivre une formation en distanciel depuis n'importe quelle ville ?
+                                <i class="bi bi-chevron-down faq-icon"></i>
+                            </button>
+                            <div id="faq3" class="collapse" data-bs-parent="#faqAccordion">
+                                <div class="faq-body">
+                                    Absolument. Nos formations en distanciel et hybride sont accessibles depuis toute la Tunisie — Tunis, Sfax, Sousse, Bizerte, Gabès ou ailleurs — avec la même qualité pédagogique.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item reveal">
+                            <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Les certifications sont-elles reconnues par les employeurs tunisiens ?
+                                <i class="bi bi-chevron-down faq-icon"></i>
+                            </button>
+                            <div id="faq4" class="collapse" data-bs-parent="#faqAccordion">
+                                <div class="faq-body">
+                                    Oui. Agréés ATFP et certifiés CNFCPP, nos diplômes sont reconnus par les entreprises tunisiennes et les institutions publiques. Certaines de nos formations donnent également accès à des certifications internationales.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/pages/contact.js') }}"></script>
+{% endblock %}

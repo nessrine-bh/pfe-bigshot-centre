@@ -1,0 +1,295 @@
+{% extends 'admin/base-admin.html.twig' %}
+
+{% block title %}Détails — {{ formateur.prenom }} {{ formateur.nom }}{% endblock %}
+{% block page_title %}Détails du formateur{% endblock %}
+
+{% block contenu %}
+
+{# ── Bandeau notification ── #}
+<div id="notif-bandeau" style="
+    display:none;
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:9999;
+    padding:14px 24px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    text-align:center;
+    transition:all 0.3s;">
+</div>
+
+{# ── En-tête ── #}
+<div class="admin-page-header d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <div>
+            <h1 id="titre-page">{{ formateur.prenom }} {{ formateur.nom|upper }}</h1>
+            <p class="text-muted mb-0">{{ formateur.email }}</p>
+        </div>
+    </div>
+</div>
+
+{# ── Bouton retour ── #}
+<div class="mb-3">
+    <a href="{{ path('admin_formateurs') }}" class="btn-cancel-custom">
+        <i class="bi bi-arrow-left me-1"></i> Retour à la liste des formateurs
+    </a>
+</div>
+
+<div class="row column-gap-3 align-items-start">
+
+    {# ══════════════════════════════════════════
+       COL GAUCHE — formulaire d'édition inline
+    ══════════════════════════════════════════ #}
+    <div class="col-lg-7">
+        <div class="admin-form-card">
+            <div class="admin-form-body">
+
+                {# ── Icône + spécialité ── #}
+                <div class="d-flex align-items-center gap-4 mb-4">
+                    <div style="
+                        width:90px; height:90px; border-radius:50%;
+                        background:rgba(30,58,123,0.08);
+                        border:2px solid var(--gold);
+                        display:flex; align-items:center; justify-content:center;
+                        flex-shrink:0; font-size:2.2rem; color:var(--navy);">
+                        <i class="bi bi-person-video3"></i>
+                    </div>
+                    <div>
+                        <span class="badge mb-2" style="background:rgba(30,58,123,0.1); color:var(--navy); font-size:12px; padding:5px 10px;">
+                            <i class="bi bi-mortarboard-fill me-1"></i>Formateur
+                        </span>
+                        <p class="mb-0" style="font-size:13px; color:var(--gray-text);">
+                            <i class="bi bi-patch-check-fill me-1" style="color:var(--gold);"></i>
+                            {{ formateur.specialite }}
+                        </p>
+                    </div>
+                </div>
+
+                {# ── Formulaire d'édition inline ── #}
+               <form id="form-edition" novalidate data-url="{{ path('admin_formateurs_modifier', {id: formateur.id}) }}">
+
+                    {# ── Identité ── #}
+                    <div class="admin-form-divider">Identité</div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Prénom</label>
+                            <input type="text" class="form-control champ-edition" name="prenom"
+                                value="{{ formateur.prenom }}"
+                                data-original="{{ formateur.prenom }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Nom</label>
+                            <input type="text" class="form-control champ-edition" name="nom"
+                                value="{{ formateur.nom }}"
+                                data-original="{{ formateur.nom }}">
+                        </div>
+                    </div>
+
+                    {# ── Coordonnées ── #}
+                    <div class="admin-form-divider">Coordonnées</div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Email</label>
+                            <input type="email" class="form-control champ-edition" name="email"
+                                value="{{ formateur.email }}"
+                                data-original="{{ formateur.email }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Téléphone</label>
+                            <input type="text" class="form-control champ-edition" name="telephone"
+                                value="{{ formateur.telephone ?? '' }}"
+                                data-original="{{ formateur.telephone ?? '' }}">
+                        </div>
+                    </div>
+
+                    {# ── Profil professionnel ── #}
+                    <div class="admin-form-divider">Profil professionnel</div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">Spécialité</label>
+                            <input type="text" class="form-control champ-edition" name="specialite"
+                                value="{{ formateur.specialite }}"
+                                data-original="{{ formateur.specialite }}">
+                        </div>
+                    </div>
+
+                    {# ── Biographie ── #}
+                    <div class="admin-form-divider">Biographie</div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-12">
+                            <textarea class="form-control champ-edition" name="biographie" rows="4"
+                                data-original="{{ formateur.biographie ?? '' }}"
+                                style="resize:vertical;">{{ formateur.biographie ?? '' }}</textarea>
+                        </div>
+                    </div>
+
+                    {# ── Actions formulaire ── #}
+                    <div class="d-flex align-items-center gap-3 pt-3" style="border-top:1px solid rgba(0,0,0,.08);">
+                        <button type="submit" id="btn-enregistrer"
+                                class="btn-primary-custom btn-primary-custom--gold"
+                                disabled
+                                style="opacity:.45; cursor:not-allowed; transition:opacity .2s, cursor .2s;">
+                            <i class="bi bi-floppy me-1"></i> Enregistrer les modifications
+                        </button>
+                        <button type="button" id="btn-annuler"
+                                class="btn-cancel-custom"
+                                style="display:none;">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Annuler les modifications
+                        </button>
+                        <span id="msg-retour" style="font-size:13px; display:none;"></span>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    {# ══════════════════════════════════════════
+       COL DROITE — actions
+    ══════════════════════════════════════════ #}
+    <div class="col-lg-4">
+        <div class="admin-form-card">
+            <div class="admin-form-body">
+                <p class="text-muted mb-3" style="font-size:12px; text-transform:uppercase; letter-spacing:.5px;">
+                    Actions sur le formateur
+                </p>
+
+                {# ── Suppression ── #}
+                <button type="button"
+                        id="btn-supprimer"
+                        class="btn-danger-custom">
+                    <i class="bi bi-trash me-1"></i> Supprimer le formateur
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{# ── Modale confirmation suppression ── #}
+<div class="modal fade" id="modal-supprimer" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius:12px; border:none; box-shadow:0 8px 32px rgba(0,0,0,.15);">
+            <div class="modal-header" style="border-bottom:1px solid rgba(0,0,0,.08);">
+                <h5 class="modal-title fw-semibold">Supprimer le formateur</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="font-size:14px; color:#374151; line-height:1.6;">
+                Êtes-vous sûr de vouloir <strong>supprimer définitivement</strong>
+                {{ formateur.prenom }} {{ formateur.nom|upper }} ?<br>
+                Cette action est irréversible.
+            </div>
+            <div class="modal-footer" style="border-top:1px solid rgba(0,0,0,.08);">
+                <button type="button" class="btn-cancel-custom" data-bs-dismiss="modal">Annuler</button>
+                <form method="POST" action="{{ path('admin_formateurs_supprimer', {id: formateur.id}) }}" style="margin:0;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ formateur.id) }}">
+                    <button type="submit" class="btn-danger-custom">
+                        <i class="bi bi-trash me-1"></i> Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ─────────────────────────────────────────────
+    //  DIRTY CHECK
+    // ─────────────────────────────────────────────
+    const formEdition    = document.getElementById('form-edition');
+    const btnEnregistrer = document.getElementById('btn-enregistrer');
+    const btnAnnuler     = document.getElementById('btn-annuler');
+    const msgRetour      = document.getElementById('msg-retour');
+    const champs         = document.querySelectorAll('.champ-edition');
+
+    function estModifie() {
+        return [...champs].some(c => c.value !== c.dataset.original);
+    }
+
+    function mettreAJourUI() {
+        const modifie = estModifie();
+        btnEnregistrer.disabled      = !modifie;
+        btnEnregistrer.style.opacity = modifie ? '1'       : '.45';
+        btnEnregistrer.style.cursor  = modifie ? 'pointer' : 'not-allowed';
+        btnAnnuler.style.display     = modifie ? 'inline-flex' : 'none';
+        if (!modifie && msgRetour) msgRetour.style.display = 'none';
+    }
+
+    champs.forEach(c => {
+        c.addEventListener('input',  mettreAJourUI);
+        c.addEventListener('change', mettreAJourUI);
+    });
+
+    btnAnnuler.addEventListener('click', () => {
+        champs.forEach(c => { c.value = c.dataset.original; });
+        mettreAJourUI();
+    });
+
+    formEdition.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const donnees = {};
+        champs.forEach(c => { donnees[c.name] = c.value; });
+
+        btnEnregistrer.disabled  = true;
+        btnEnregistrer.innerHTML = '<i class="bi bi-hourglass-split me-1"></i> Enregistrement…';
+
+        try {
+            const url = formEdition.dataset.url;
+            const reponse = await fetch(url, {
+                method:  'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body:    JSON.stringify(donnees),
+            });
+            const json = await reponse.json();
+
+            if (json.success) {
+                champs.forEach(c => { c.dataset.original = c.value; });
+                document.getElementById('titre-page').textContent =
+                    (donnees.prenom + ' ' + donnees.nom.toUpperCase()).trim();
+                afficherMessage('Modifications enregistrées avec succès.', 'success');
+            } else {
+                afficherMessage(json.message ?? 'Une erreur est survenue.', 'error');
+            }
+        } catch {
+            afficherMessage('Erreur réseau.', 'error');
+        }
+
+        btnEnregistrer.innerHTML = '<i class="bi bi-floppy me-1"></i> Enregistrer les modifications';
+        mettreAJourUI();
+    });
+
+    // ─────────────────────────────────────────────
+    //  NOTIFICATION
+    // ─────────────────────────────────────────────
+    function afficherMessage(texte, type = 'success') {
+        const bandeau = document.getElementById('notif-bandeau');
+        bandeau.style.background = type === 'success' ? '#16a34a' : '#dc2626';
+        bandeau.style.color      = '#fff';
+        bandeau.innerHTML        = '<i class="bi bi-' + (type === 'success' ? 'check-circle' : 'x-circle') + ' me-2"></i>' + texte;
+        bandeau.style.display    = 'block';
+        setTimeout(() => { bandeau.style.display = 'none'; }, 3500);
+    }
+
+    // ─────────────────────────────────────────────
+    //  MODALE SUPPRESSION
+    // ─────────────────────────────────────────────
+    const btnSupprimer = document.getElementById('btn-supprimer');
+    const modalEl      = document.getElementById('modal-supprimer');
+    const modal        = new bootstrap.Modal(modalEl);
+
+    btnSupprimer.addEventListener('click', () => modal.show());
+
+});
+</script>
+{% endblock %}

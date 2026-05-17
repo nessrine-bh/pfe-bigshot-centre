@@ -1,0 +1,304 @@
+/* ═══════════════════════════════════════════════════════════
+   BIG SHOT  — a-propos.css
+═══════════════════════════════════════════════════════════ */
+
+/* ─── MISSION IMAGE ──────────────────────── */
+.about-body-text {
+  font-size: 15px;
+  color: var(--gray-text);
+  line-height: 1.85;
+}
+
+.mission-img-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+.mission-img {
+  width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  height: 420px;
+  border: 3px solid rgba(245,185,42,0.2);
+  box-shadow: 0 20px 60px rgba(30,58,123,0.15);
+}
+.mission-year-badge {
+  position: absolute;
+  bottom: -20px;
+  right: 24px;
+  background: var(--navy-dark);
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 14px 22px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+.mission-year {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.mission-year-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ─── MINI STATS ─────────────────────────── */
+.mini-stat-card {
+  background: var(--off-white);
+  border: 1px solid #E8EDF5;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--gold);
+}
+.mini-stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--navy-dark);
+  line-height: 1;
+}
+.mini-stat-num span { color: var(--gold-dark); }
+.mini-stat-label {
+  font-size: 12px;
+  color: var(--gray-text);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-top: 4px;
+}
+
+/* ─── VALEURS ────────────────────────────── */
+.valeurs-section { background: var(--off-white); }
+
+.valeur-card {
+  background: var(--white);
+  border: 1px solid #E8EDF5;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  height: 100%;
+  transition: all 0.3s;
+}
+.valeur-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(30,58,123,0.1);
+  border-color: var(--gold);
+}
+.valeur-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(245,185,42,0.1);
+  border: 1px solid rgba(245,185,42,0.3);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--gold-dark);
+  margin: 0 auto 1.2rem;
+}
+.valeur-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.valeur-desc {
+  font-size: 13.5px;
+  color: var(--gray-text);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ─── TIMELINE ───────────────────────────── */
+.timeline-section { background: var(--navy-dark); }
+.timeline-section .section-title { color: var(--white); }
+.timeline-section .section-eyebrow { color: var(--gold); }
+.timeline-section .section-eyebrow::before { background: var(--gold); }
+
+.timeline {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), rgba(245,185,42,0.1));
+}
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -2.45rem;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--navy-dark);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(245,185,42,0.3);
+}
+.timeline-date {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--gold);
+  min-width: 52px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+.timeline-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  flex: 1;
+  transition: all 0.3s;
+}
+.timeline-card:hover {
+  background: rgba(245,185,42,0.06);
+  border-color: rgba(245,185,42,0.2);
+}
+.timeline-card h5 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.timeline-card p {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ─── ÉQUIPE ─────────────────────────────── */
+.equipe-section { background: var(--white); }
+
+.team-card {
+  background: var(--white);
+  border: 1px solid #E8EDF5;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  height: 100%;
+  transition: all 0.3s;
+}
+.team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(30,58,123,0.1);
+  border-color: var(--navy-light);
+}
+.team-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  border: 3px solid rgba(245,185,42,0.25);
+}
+.team-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.team-role {
+  font-size: 12px;
+  color: var(--gold-dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.8rem;
+}
+.team-bio {
+  font-size: 13px;
+  color: var(--gray-text);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.team-socials a {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--gray-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  font-size: 14px;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.team-socials a:hover {
+  background: var(--navy);
+  color: var(--gold);
+}
+
+/* ─── CERTIFICATIONS ─────────────────────── */
+.certifs-section { background: var(--off-white); }
+
+.certif-card {
+  background: var(--white);
+  border: 1px solid #E8EDF5;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  height: 100%;
+  transition: all 0.3s;
+}
+.certif-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(30,58,123,0.1);
+  border-color: var(--gold);
+}
+.certif-icon {
+  font-size: 2.2rem;
+  color: var(--gold-dark);
+  margin-bottom: 0.8rem;
+}
+.certif-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--navy-dark);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.certif-desc {
+  font-size: 13px;
+  color: var(--gray-text);
+  line-height: 1.6;
+}

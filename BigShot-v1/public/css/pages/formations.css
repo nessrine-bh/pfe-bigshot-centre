@@ -1,0 +1,101 @@
+/* ═══════════════════════════════════════════════════════════
+   BIG SHOT Learning Center — formations.css
+═══════════════════════════════════════════════════════════ */
+
+/* ─── FILTRES ────────────────────────────── */
+.filtres-section {
+  background: var(--white);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #E8EDF5;
+  position: sticky;
+  top: 68px;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(30,58,123,0.06);
+}
+.filtres-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.filtres-cats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filtre-btn {
+  background: var(--gray-light);
+  border: 1.5px solid transparent;
+  border-radius: 24px;
+  padding: 7px 18px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.filtre-btn:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+.filtre-btn.active {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+.filtres-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.filtre-select {
+  border: 1.5px solid #E2E7F0;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-family: 'Barlow', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  cursor: pointer;
+  outline: none;
+}
+.filtre-select:focus {
+  border-color: var(--navy);
+}
+.formations-count {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ─── CARD HIDDEN (filtrage) ─────────────── */
+.col-hidden {
+  display: none !important;
+}
+
+/* ─── NO RESULTS ─────────────────────────── */
+.no-results {
+  text-align: center;
+  padding: 4rem 0;
+  color: var(--gray-text);
+}
+.no-results i {
+  font-size: 3rem;
+  color: #D1D5DB;
+  margin-bottom: 1rem;
+  display: block;
+}
+.no-results p {
+  font-size: 15px;
+  margin-bottom: 1.5rem;
+}
